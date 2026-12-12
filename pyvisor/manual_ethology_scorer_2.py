@@ -176,7 +176,7 @@ class ManualEthologyScorer2:
         if media_type not in ('movie', 'norpix', 'image'):
             raise KeyError("media_type '{}' is not supported.".format(media_type))
         self.movie = MediaHandler(filename, media_type)
-        self.ethogram = Ethogram(self.animals, self.movie.length, self._ethogram_lock)
+        self.ethogram = Ethogram(self.animals, self.movie.n_frames, self._ethogram_lock)
         self.user_input_control = UserInputControl2(self.animals, self.movie_bindings,
                                                     self.selected_device,
                                                     self.movie,
@@ -207,7 +207,7 @@ class ManualEthologyScorer2:
                 _pickle.dump({
                     'data': data,
                     'labels': labels,
-                    'n_frames': self.movie.length,
+                    'n_frames': self.movie.n_frames,
                     'fps': self.movie._movie_fps,
                     'media_file': self.movie.fileName,
                 }, fh, protocol=_pickle.HIGHEST_PROTOCOL)
@@ -237,9 +237,12 @@ class ManualEthologyScorer2:
 
         # Check frame count matches
         n_frames_saved = saved_data.shape[0]
-        if n_frames_saved != self.movie.length:
+        if n_frames_saved == self.movie.n_frames - 1:
+            # Up to version 0.1.1 the last picture had no row: add it unscored.
+            saved_data = np.vstack([saved_data, np.zeros_like(saved_data[:1])])
+        elif n_frames_saved != self.movie.n_frames:
             print("Sidecar frame count mismatch ({} vs {}), skipping.".format(
-                n_frames_saved, self.movie.length))
+                n_frames_saved, self.movie.n_frames))
             return
 
         # Build a label → column index map from the saved data
@@ -375,8 +378,8 @@ class ManualEthologyScorer2:
         line_height = font_size + 2
         myfont = pygame.font.SysFont(pygame.font.get_default_font(), font_size)
         label = myfont.render("frame: " + str(self.movie.frameNo), 1, color)
-        label2 = myfont.render("time: " + str(self.movie.get_time()) + ' s', 1, color)
-        label3 = myfont.render("replay-fps: " + str(self.movie.fps), 1, color)
+        label2 = myfont.render("time: {:.3f} s".format(self.movie.get_time()), 1, color)
+        label3 = myfont.render("replay-fps: {:.4g}".format(self.movie.fps), 1, color)
         base_y = self.movie.height + 144 - 3 * line_height
         x = self.movie_window_offset + 10
         self.screen.blit(label, (x, base_y))

@@ -183,7 +183,8 @@ class TabResults(QWidget):
 
         # Try 2: fall back to sidecar file
         if (data is False or data is None) and scorer is not None:
-            data, labels, fps = self._load_from_sidecar(scorer)
+            # The rate stays the video's: old resume files always say 25.
+            data, labels, _ = self._load_from_sidecar(scorer)
 
         if data is False or data is None or (hasattr(data, 'size') and data.size == 0):
             QMessageBox.warning(

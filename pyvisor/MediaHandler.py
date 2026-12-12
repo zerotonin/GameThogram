@@ -5,10 +5,14 @@ Created on Wed May 25 08:40:38 2016
 @author: bgeurten
 """
 
+import av
 import pims
 import numpy as np
 import pygame
 from PIL import Image
+
+IMAGE_SEQUENCE_FPS = 25.0  # a folder of images carries no rate of its own
+FASTEST_REPLAY, SLOWEST_REPLAY = 200, 1
 
 
 class MediaHandler:
@@ -47,7 +51,7 @@ class MediaHandler:
             self.length = len(self.media) - 1
             self.height, self.width, self.colorDim = self.media.frame_shape
             self.size = (self.width, self.height)
-            self.fps = 25
+            self.fps = self._read_frame_rate()
 
         elif self.mode == 'norpix':
             self.media = pims.NorpixSeq(filename)
@@ -65,11 +69,25 @@ class MediaHandler:
             self.length = len(self.media) - 1
             self.height, self.width, self.colorDim = self.media.frame_shape
             self.size = (self.width, self.height)
-            self.fps = 25
+            self.fps = IMAGE_SEQUENCE_FPS
         else:
             raise RuntimeError('MediaHandler: unknown input_device')
         self._movie_fps = self.fps
 
+    def _read_frame_rate(self) -> float:
+        """Return the rate of the video; raise if the file does not state one."""
+        rate = getattr(self.media, 'frame_rate', None)
+        if not rate:  # pims' second reader, used for damaged files, has no rate
+            with av.open(self.fileName) as container:
+                rate = container.streams.video[0].average_rate
+        if not rate:
+            raise ValueError("the video does not state its frame rate")
+        return float(rate)
+
+    @property
+    def n_frames(self) -> int:
+        """Number of pictures; ``length`` is the index of the last one."""
+        return self.length + 1
 
     def get_frame(self) -> np.ndarray:
         period = 1.0 / self.fps * 1000
@@ -83,7 +101,7 @@ class MediaHandler:
             else:
                 frame_number -= 1
                 self.t_last_frame_drawn = t
-            if frame_number > self.length - 2 or frame_number < 0:
+            if frame_number >= self.length or frame_number < 0:
                 self._run_movie = False
         frame = self.getFrame(frame_number)
         frame = Image.fromarray(frame)
@@ -155,10 +173,10 @@ class MediaHandler:
         self._run_forward = False
 
     def increase_fps(self):
-        self.fps = min(self.fps + 3, 200)
+        self.fps = min(self.fps + 3, max(FASTEST_REPLAY, self._movie_fps))
 
     def decrease_fps(self):
-        self.fps = max(self.fps - 3, 1)
+        self.fps = max(self.fps - 3, min(SLOWEST_REPLAY, self._movie_fps))
 
     def set_current_frame_delta(self, delta: int):
         self.frameNo = max(0, min(self.frameNo + delta, self.length))
