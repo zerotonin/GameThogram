@@ -68,7 +68,8 @@ class UserInputControl2:
     def handle_input(self, input_code: str):
         if input_code not in self._map_button_to_action:
             return
-        self._map_button_to_action[input_code]()
+        with self.ethogram.lock:
+            self._map_button_to_action[input_code]()
 
 
 class _ToggleStateCaller:

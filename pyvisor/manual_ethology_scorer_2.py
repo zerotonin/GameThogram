@@ -121,6 +121,7 @@ class ManualEthologyScorer2:
         self.refresh_media()
         with self.ethogram.lock:
             self.ethogram.apply_states_at_frame(self.movie.frameNo)
+        pygame.time.wait(1)  # let an export or the autosave take the lock
         return True
 
     def _handle_event_joyhatmotion(self, event):
@@ -304,15 +305,17 @@ class ManualEthologyScorer2:
                 self._icon_positions[an].append((ypos, xpos))
 
     def refresh_media(self):
-        frame = self.movie.get_frame()
-        movie_screen = self.frame_to_surface(frame)
-        self.screen.fill((0, 0, 0))
-        self.screen.blit(movie_screen, (self.movie_window_offset, 144))
-        self._update_icons()
-        self._update_text()
-        if self._show_overlay:
-            self._draw_bindings_overlay()
-        pygame.display.update()
+        # An export draws on the same screen and uses the same video reader.
+        with self.ethogram.lock:
+            frame = self.movie.get_frame()
+            movie_screen = self.frame_to_surface(frame)
+            self.screen.fill((0, 0, 0))
+            self.screen.blit(movie_screen, (self.movie_window_offset, 144))
+            self._update_icons()
+            self._update_text()
+            if self._show_overlay:
+                self._draw_bindings_overlay()
+            pygame.display.update()
 
     @staticmethod
     def frame_to_surface(frame) -> pygame.Surface:

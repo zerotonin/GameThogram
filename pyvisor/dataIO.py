@@ -4,10 +4,13 @@ Created on Wed Jun  1 13:42:07 2016
 
 @author: bgeurten
 """
+from contextlib import contextmanager
+from datetime import datetime
+from fractions import Fraction
+import threading
+
 import numpy as np
 import scipy.io as sio
-import threading
-from datetime import datetime
 #import pandas as pd
 import pickle
 import xlsxwriter
@@ -182,19 +185,39 @@ class dataIO:
             print("saveOverlayMovie: scorer screen not available")
             return
 
-        movLen = scorer.movie.length
+        n_frames = scorer.movie.n_frames
         fPos = str(fPos)
         prefix = str(prefix)
         extension = str(extension)
 
         is_video = extension.lower() in ('mp4', 'avi', 'mkv', 'mov')
 
-        if is_video:
-            self._export_as_video(scorer, fPos, prefix, extension, movLen)
-        else:
-            self._export_as_image_sequence(scorer, fPos, prefix, extension, movLen)
+        with self._scorer_on_hold(scorer):
+            if is_video:
+                self._export_as_video(scorer, fPos, prefix, extension, n_frames)
+            else:
+                self._export_as_image_sequence(scorer, fPos, prefix, extension, n_frames)
 
-    def _export_as_video(self, scorer, dPos, prefix, extension, movLen):
+    @staticmethod
+    @contextmanager
+    def _scorer_on_hold(scorer):
+        """Keep an export from scoring frames or moving the playback position.
+
+        The scorer thread needs the ethogram lock for every frame, so it
+        waits here.  The switched-on behaviours are set aside, because the
+        export shows what was recorded, and come back afterwards.
+        """
+        ethogram = scorer.ethogram
+        with ethogram.lock:
+            frame_number, states = scorer.movie.frameNo, ethogram.current_states
+            ethogram.current_states = {an: [] for an in states}
+            try:
+                yield
+            finally:
+                ethogram.current_states = states
+                scorer.movie.frameNo = frame_number
+
+    def _export_as_video(self, scorer, dPos, prefix, extension, n_frames):
         """Write an mp4/avi video with overlays using PyAV."""
         try:
             import av as _av
@@ -205,7 +228,7 @@ class dataIO:
         out_path = os.path.join(dPos, "{}.{}".format(prefix, extension))
         width = scorer.screen.get_width()
         height = scorer.screen.get_height()
-        fps = int(scorer.movie._movie_fps)
+        fps = Fraction(scorer.movie._movie_fps).limit_denominator(1001)
 
         container = _av.open(out_path, mode='w')
         stream = container.add_stream('h264', rate=fps)
@@ -213,7 +236,7 @@ class dataIO:
         stream.height = height
         stream.pix_fmt = 'yuv420p'
 
-        for i in range(movLen - 1):
+        for i in range(n_frames):
             surface = self._render_frame(scorer, i)
             # Convert pygame surface → numpy array (H, W, 3)
             arr = pygame.surfarray.array3d(surface)
@@ -223,7 +246,7 @@ class dataIO:
             for packet in stream.encode(frame):
                 container.mux(packet)
             if i % 100 == 0:
-                print("Exporting frame {}/{}".format(i, movLen))
+                print("Exporting frame {}/{}".format(i, n_frames))
 
         # Flush
         for packet in stream.encode():
@@ -231,16 +254,16 @@ class dataIO:
         container.close()
         print("Video exported: {}".format(out_path))
 
-    def _export_as_image_sequence(self, scorer, dPos, prefix, extension, movLen):
+    def _export_as_image_sequence(self, scorer, dPos, prefix, extension, n_frames):
         """Write numbered image files with overlays."""
-        digitNum = len(str(movLen))
-        for i in range(movLen - 1):
+        digitNum = len(str(n_frames))
+        for i in range(n_frames):
             fName = '{}_{}.{}'.format(prefix, str(i).zfill(digitNum), extension)
             fPath = os.path.join(dPos, fName)
             surface = self._render_frame(scorer, i)
             pygame.image.save(surface, str(fPath))
             if i % 100 == 0:
-                print("Exporting frame {}/{}".format(i, movLen))
+                print("Exporting frame {}/{}".format(i, n_frames))
         print("Image sequence exported to: {}".format(dPos))
 
     def saveOverlayImage(self, fPos, targetFrame=37):
@@ -250,7 +273,8 @@ class dataIO:
             print("saveOverlayImage: scorer screen not available")
             return
 
-        surface = self._render_frame(scorer, targetFrame)
+        with self._scorer_on_hold(scorer):
+            surface = self._render_frame(scorer, targetFrame)
         pygame.image.save(surface, str(fPos))
         print("Frame {} saved to: {}".format(targetFrame, fPos))
 
@@ -271,7 +295,6 @@ class dataIO:
         # Draw icons for this frame
         if scorer.ethogram is not None:
             with scorer.ethogram.lock:
-                scorer.ethogram.apply_states_at_frame(frame_number)
                 scorer._update_icons()
 
         # Draw frame info text
