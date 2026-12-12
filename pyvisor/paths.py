@@ -6,6 +6,7 @@ artifacts.  It relies on :mod:`appdirs` so that the chosen locations
 respect platform conventions (``~/Library`` on macOS, ``%APPDATA%`` on
 Windows, etc.).
 """
+import os
 from pathlib import Path
 
 from appdirs import user_data_dir
@@ -15,7 +16,14 @@ _APP_AUTHOR = "pyVISOR"
 
 
 def _user_data_dir() -> Path:
-    """Return the base directory for storing user-specific data."""
+    """Return the base directory for storing user-specific data.
+
+    ``GAMETHOGRAM_DATA_DIR`` overrides the platform default, so that tests
+    and the self-test never touch a user's own settings.
+    """
+    override = os.environ.get("GAMETHOGRAM_DATA_DIR")
+    if override:
+        return Path(override)
     return Path(user_data_dir(_APP_NAME, _APP_AUTHOR))
 
 
@@ -55,7 +63,6 @@ def ensure_extension(path: str, selected_filter: str) -> str:
     if not path:
         return path
     import re
-    import os
     match = re.search(r'\*(\.\w+)', selected_filter)
     if match and not os.path.splitext(path)[1]:
         path += match.group(1)
