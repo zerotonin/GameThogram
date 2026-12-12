@@ -24,6 +24,11 @@ for f in RESOURCES.rglob("*"):
         dest = str(f.parent.relative_to(HERE))
         resource_datas.append((str(f), dest))
 
+# Default settings, read on first start when the user has none yet
+resource_datas.append(
+    (str(HERE / "pyvisor" / "GUI" / "guidefaults_animals.json"), "pyvisor/GUI")
+)
+
 # ── Analysis ───────────────────────────────────────────────
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata
 
@@ -129,6 +134,6 @@ if sys.platform == "darwin":
         bundle_identifier="nz.ac.otago.gamethogram",
         info_plist={
             "NSHighResolutionCapable": True,
-            "CFBundleShortVersionString": "0.1.0",
+            "CFBundleShortVersionString": "0.1.2",
         },
     )
