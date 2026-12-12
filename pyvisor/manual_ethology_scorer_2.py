@@ -94,12 +94,16 @@ class ManualEthologyScorer2:
 
         self.dio.autosave()
 
-        analysing = True
-        while analysing:
-            analysing = self._loop()
-        self.dio.stop_autosave()
-        self.save_sidecar()  # persist session for seamless resume
-        pygame.quit()
+        try:
+            analysing = True
+            while analysing:
+                analysing = self._loop()
+        finally:
+            # Also after an error: the scores so far must reach the disk.
+            self.dio.stop_autosave()
+            self.save_sidecar()  # persist session for seamless resume
+            pygame.quit()
+            del self.screen  # overlay export needs an open scorer window
 
     def _loop(self) -> bool:
         for event in pygame.event.get():
