@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyvisor"
-version = "0.1.0"
+version = "0.1.2"
 description = "Desktop toolkit for manual ethology scoring with gamepad support."
 readme = "README.md"
 license = "GPL-3.0-or-later"

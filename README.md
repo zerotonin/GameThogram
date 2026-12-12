@@ -20,7 +20,7 @@ GameThogram is a desktop application for manually scoring animal behaviours in v
 | Platform | Download | Notes |
 |---|---|---|
 | Windows | `GameThogram-Windows.zip` | Unzip, run `GameThogram.exe` |
-| macOS | `GameThogram-macOS.zip` | Unzip, right-click → Open on first launch (Gatekeeper) |
+| macOS | `GameThogram-macOS.zip` | Unzip and start; then allow it under System Settings → Privacy & Security → Open Anyway |
 | Linux | `GameThogram-Linux.tar.gz` | Extract, run `./GameThogram` |
 
 If you prefer to install from source (e.g. for development), see [Installation](#installation) below.
@@ -32,7 +32,7 @@ If you prefer to install from source (e.g. for development), see [Installation](
 - **Multi-animal scoring** — define independent behaviour sets per animal with colour-coded icons
 - **Behaviour compatibility** — mark which behaviours can co-occur on the same frame
 - **Visual feedback** — recorded annotations shown semi-transparent, active annotations highlighted with golden border; F1-toggleable key binding overlay
-- **Session persistence** — resume files (`.gamethogram.pkl`) saved automatically next to the video; re-running the scorer on the same video restores all previous annotations seamlessly
+- **Session persistence** — resume files (`.pyvisor.pkl`) saved automatically next to the video; re-running the scorer on the same video restores all previous annotations seamlessly
 - **Autosave** — periodic background snapshots (enabled by default, every 5 minutes)
 - **Built-in analysis** — behaviour percentages, bout durations (mean ± SD), and transition probability matrices (pseudo-log colour scale) per animal and globally
 - **Export** — annotation data as text, Excel, MATLAB, or pickle; analysis plots as CSV, PNG, or SVG (text as text in SVG); scored video overlay as MP4 or image sequence
@@ -129,7 +129,9 @@ USB dongle support (S/X and D modes) has not been tested reliably and may depend
 
 ## Supported video formats
 
-GameThogram uses [pims](https://github.com/soft-matter/pims) + [PyAV](https://github.com/PyAV-Org/PyAV) for video I/O: AVI, MP4, MOV, MKV, MPG, WMV, FLV, WebM, M4V, and Norpix SEQ files. Image sequences (JPEG, PNG, TIFF) are also supported.
+GameThogram uses [pims](https://github.com/soft-matter/pims) + [PyAV](https://github.com/PyAV-Org/PyAV) for video I/O: MP4, MOV and AVI, plus Norpix SEQ files and image sequences (JPEG, PNG, TIFF).
+
+MP4 (H.264) is the recommended format. Convert MKV, WebM, WMV, MPG, FLV and M4V files to MP4 first. Video inside an AVI file can be shown one or two frames away from its frame number; convert it to MP4 as well if exact frames matter. Times and durations use the frame rate stored in the video; image sequences are treated as 25 frames per second.
 
 ## Project structure
 
@@ -172,7 +174,8 @@ GameThogram/
 
 - **GUI does not start** — verify PyQt5 is installed and you are using Python 3.9+
 - **Controller not detected** — confirm the OS recognises the gamepad (`jstest-gtk` on Linux); plug in before launching
-- **Video won't load** — ensure PyAV is installed: `pip install av`
+- **Video won't load** — convert it to MP4 (H.264); when running from source, also check that PyAV is installed: `pip install av`
+- **An error message appeared** — its details are in `gamethogram.log` in the settings folder below
 - **Reset settings** — delete `~/.local/share/pyVISOR/` (Linux) or equivalent on your platform
 
 ## Authors

@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 project = "GameThogram"
 author = "Bart Geurten, Ilyas Kuhlemann"
-release = "0.1.0"
+release = "0.1.2"
 version = release
 
 extensions = [

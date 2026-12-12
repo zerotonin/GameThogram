@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"  # Trigger on version tags: git tag v0.1.0 && git push --tags
+  workflow_dispatch:  # trial build from the Actions page, creates no release
 
 permissions:
   contents: write  # needed to create releases
@@ -20,6 +21,7 @@ jobs:
             os_label: Windows
             artifact_name: GameThogram-Windows
             exe_name: GameThogram.exe
+            launcher: ""
             package_cmd: |
               cd dist
               7z a -tzip ../GameThogram-Windows.zip GameThogram/
@@ -27,6 +29,7 @@ jobs:
             os_label: macOS
             artifact_name: GameThogram-macOS
             exe_name: GameThogram
+            launcher: ""
             package_cmd: |
               cd dist
               zip -r ../GameThogram-macOS.zip GameThogram/
@@ -34,6 +37,7 @@ jobs:
             os_label: Linux
             artifact_name: GameThogram-Linux
             exe_name: GameThogram
+            launcher: xvfb-run -a
             package_cmd: |
               cd dist
               tar czf ../GameThogram-Linux.tar.gz GameThogram/
@@ -56,7 +60,9 @@ jobs:
             libgl1-mesa-dev libegl1-mesa-dev \
             ffmpeg libavformat-dev libavcodec-dev libavdevice-dev \
             libavutil-dev libavfilter-dev libswscale-dev libswresample-dev \
-            pkg-config
+            pkg-config xvfb \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxkbcommon-x11-0
 
       # macOS: install FFmpeg for av/pims
       - name: Install system deps (macOS)
@@ -73,6 +79,20 @@ jobs:
       - name: Build with PyInstaller
         run: pyinstaller gamethogram.spec
 
+      # An empty user folder: the program must start on a machine that has
+      # never run it.
+      - name: Self-test of the built program
+        timeout-minutes: 5
+        shell: bash
+        env:
+          GAMETHOGRAM_DATA_DIR: ${{ runner.temp }}/empty-user-folder
+        run: ${{ matrix.launcher }} "dist/GameThogram/${{ matrix.exe_name }}" --self-test
+
+      - name: Show the log of the self-test
+        if: always()
+        shell: bash
+        run: cat "$RUNNER_TEMP/empty-user-folder/gamethogram.log" || echo "no log file"
+
       - name: Package
         run: ${{ matrix.package_cmd }}
         shell: bash
@@ -85,9 +105,12 @@ jobs:
 
   release:
     name: Create GitHub Release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4  # for RELEASE_NOTES.md
+
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
@@ -103,6 +126,7 @@ jobs:
             GameThogram-Windows.zip
             GameThogram-macOS.zip
             GameThogram-Linux.tar.gz
+          body_path: RELEASE_NOTES.md
           generate_release_notes: true
-          draft: false
+          draft: true  # published by hand after a look at the files
           prerelease: false

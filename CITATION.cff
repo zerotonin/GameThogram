@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "GameThogram"
 abstract: "Desktop toolkit for manual ethology scoring of animal behaviour in video recordings using gamepads or a keyboard, with built-in analysis and export."
 type: software
-version: "0.1.0"
+version: "0.1.2"
 license: "GPL-3.0-or-later"
 repository-code: "https://github.com/zerotonin/GameThogram"
 url: "https://zerotonin.github.io/GameThogram"
