@@ -1,10 +1,15 @@
+import os
 from pathlib import Path
 import shutil
+import sys
+import tempfile
 
 from PyQt5.QtWidgets import QApplication
 from PyQt5.QtGui import QIcon
 
+from pyvisor.GUI.error_report import ErrorReporter
 from pyvisor.GUI.main_gui import MovScoreGUI
+from pyvisor.GUI.self_test import run_self_test
 from pyvisor.paths import ensure_tmp_icon_dir, ensure_user_data_dir
 from pyvisor.resources import resource_path
 
@@ -17,13 +22,27 @@ def reset_directory(directory: Path) -> None:
 
 
 def main():
-    import sys
+    is_self_test = "--self-test" in sys.argv
+    if is_self_test and "GAMETHOGRAM_DATA_DIR" not in os.environ:
+        os.environ["GAMETHOGRAM_DATA_DIR"] = tempfile.mkdtemp(prefix="gamethogram-self-test-")
 
+    app = QApplication(sys.argv)
+    reporter = ErrorReporter(show_messages=not is_self_test)
+    reporter.install()
+    try:
+        code = _run(app, is_self_test)
+    except Exception as exc:
+        reporter.report(exc)
+        code = 1
+    sys.exit(code)
+
+
+def _run(app: QApplication, is_self_test: bool) -> int:
+    """Open the main window and return the exit code once it is closed."""
     ensure_user_data_dir()
     tmp_icon_dir = ensure_tmp_icon_dir()
     reset_directory(tmp_icon_dir)
 
-    app = QApplication(sys.argv)
     app.setWindowIcon(QIcon(str(resource_path('gamethogram_48.png'))))
 
     # ── Global dark theme ────────────────────────────────────────
@@ -105,9 +124,9 @@ def main():
     gui = MovScoreGUI()
     gui.show()
 
-    code = app.exec_()
+    code = run_self_test(app, gui) if is_self_test else app.exec_()
     _cleanup_tmp_icons()
-    sys.exit(code)
+    return code
 
 
 if __name__ == "__main__":
