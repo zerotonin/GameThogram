@@ -262,7 +262,7 @@ class dataIO:
         # Get the raw video frame
         raw = scorer.movie.getFrame(frame_number)
         raw = _Image.fromarray(raw).convert('RGB')
-        movie_screen = pygame.surfarray.make_surface(np.rot90(raw))
+        movie_screen = scorer.frame_to_surface(raw)
 
         # Draw onto the scorer's screen
         scorer.screen.fill((0, 0, 0))

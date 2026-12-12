@@ -305,7 +305,7 @@ class ManualEthologyScorer2:
 
     def refresh_media(self):
         frame = self.movie.get_frame()
-        movie_screen = pygame.surfarray.make_surface(np.rot90(frame))
+        movie_screen = self.frame_to_surface(frame)
         self.screen.fill((0, 0, 0))
         self.screen.blit(movie_screen, (self.movie_window_offset, 144))
         self._update_icons()
@@ -313,6 +313,11 @@ class ManualEthologyScorer2:
         if self._show_overlay:
             self._draw_bindings_overlay()
         pygame.display.update()
+
+    @staticmethod
+    def frame_to_surface(frame) -> pygame.Surface:
+        """Return *frame* (rows first) as a surface (columns first), not mirrored."""
+        return pygame.surfarray.make_surface(np.swapaxes(np.asarray(frame), 0, 1))
 
     def _update_icons(self):
         with self.ethogram.lock:
