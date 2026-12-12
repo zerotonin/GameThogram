@@ -60,6 +60,22 @@ def test_program_that_cannot_start_exits_with_an_error(user_folder):
     assert "JSONDecodeError" in (user_folder / LOG_NAME).read_text(encoding="utf-8")
 
 
+def test_start_does_not_search_the_fonts_of_the_computer(tmp_path):
+    """On macOS that search has no time limit."""
+    program = (
+        "import pyvisor.GUI.run_gui, matplotlib\n"
+        "from matplotlib.font_manager import fontManager\n"
+        "own = matplotlib.get_data_path()\n"
+        "assert fontManager.ttflist\n"
+        "print([f.fname for f in fontManager.ttflist if not f.fname.startswith(own)])\n"
+    )
+    environment = {k: v for k, v in os.environ.items() if k != "MPL_IGNORE_SYSTEM_FONTS"}
+    environment["MPLCONFIGDIR"] = str(tmp_path)  # no font list from an earlier start
+    result = subprocess.run([sys.executable, "-c", program], env=environment, timeout=60,
+                            check=True, capture_output=True, text=True)
+    assert result.stdout.splitlines()[-1] == "[]"
+
+
 @pytest.mark.parametrize("broken", ["settings", "video"])
 def test_self_test_notices_a_broken_part(gui, monkeypatch, broken):
     gui.show()

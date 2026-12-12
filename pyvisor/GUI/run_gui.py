@@ -4,6 +4,8 @@ import shutil
 import sys
 import tempfile
 
+import pyvisor.GUI.start_setup  # noqa: F401  first: it prepares the imports below
+
 from PyQt5.QtWidgets import QApplication
 from PyQt5.QtGui import QIcon
 
