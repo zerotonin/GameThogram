@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import List
 
 from PyQt5.QtCore import Qt
@@ -10,11 +11,23 @@ from PyQt5.QtWidgets import (QWidget, QLabel, QPushButton, QComboBox, QLineEdit,
 from .model.animal import Animal
 from .model.behaviour import Behaviour
 from .model.gui_data_interface import GUIDataInterface
+from .error_report import log_exception
 from ..manual_ethology_scorer_2 import ManualEthologyScorer2
 from ..paths import ensure_extension as _ensure_extension
 from itertools import chain
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.path.expanduser("~")
+
+# The three containers the video reader opens. Upper case as well, because
+# cameras write .MP4 and some file dialogs distinguish the two.
+VIDEO_FILTER = 'Video files (*.mp4 *.mov *.avi *.MP4 *.MOV *.AVI)'
+AVI_WARNING = (
+    "With some AVI files the picture shown can be one or two frames away from "
+    "its frame number. Convert the video to MP4 first if exact frames matter.")
+VIDEO_ADVICE = (
+    "GameThogram reads MP4, MOV and AVI files. Check that the file plays in "
+    "another program, or convert it to MP4 (H.264), then load it again.")
+SEQUENCE_ADVICE = "Check that the file or folder exists and has the expected type, then load it again."
 
 
 class TabAnalysis(QWidget):
@@ -129,9 +142,8 @@ class TabAnalysis(QWidget):
         self.btn_movie = QPushButton('load video')
         self.btn_movie.setToolTip(
             "Open a video file.\n"
-            "Supports AVI, MP4, MOV, MKV, MPG, WMV, FLV, WebM, M4V.")
-        argList = [['Video files (*.avi *.mov *.mp4 *.mpg *.mkv *.wmv *.flv *.webm *.m4v)',
-                     'All files (*)'],
+            "Supports MP4, MOV and AVI. Convert other types to MP4 first.")
+        argList = [[VIDEO_FILTER],
                    'video loaded: ',
                    'failed to load video', 'Movie', 'Single']
         self.btn_movie.clicked.connect((lambda al: lambda: self.loadMedia(al))(argList))
@@ -455,7 +467,9 @@ class TabAnalysis(QWidget):
             self.mov_label.setText(succStr)
             self.media_file_name = str(filenames[0]) # for some reason the media handler dislikes Qstrings
             self.media_type = argList[3]
-        
+            if self.media_type == 'Movie' and Path(self.media_file_name).suffix.lower() == '.avi':
+                QMessageBox.warning(self, 'AVI video', AVI_WARNING, QMessageBox.Ok)
+
         else:
             self.mov_label.setText(argList[2])
             
@@ -595,9 +609,15 @@ class TabAnalysis(QWidget):
 
         QMessageBox.information(
             self, "Export started",
-            "Exporting in the background.\nCheck the terminal for progress.",
+            "The export starts when you press OK.\n\n"
+            "Both windows stop responding until it is finished. This can take "
+            "longer than the video itself. Your scores are saved first.",
             QMessageBox.Ok)
+        self.manual_scorer.save_sidecar()
         self.manual_scorer.dio.saveOverlayMovie(dirname, prefix, extension)
+        QMessageBox.information(
+            self, "Export finished", "The export was saved in:\n{}".format(dirname),
+            QMessageBox.Ok)
 
     def getFileName(self, title, path, fileFilter, mode):
         """Open a file dialog with a proper filter string.
@@ -641,18 +661,22 @@ class TabAnalysis(QWidget):
                                        self.gui_data_interface.selected_device,
                                        autosave_settings=dict(self.gui_data_interface.autosave_settings),
                                        overlay_settings=dict(self.gui_data_interface.overlay_settings))
-        self.gui_data_interface.manual_scorer = scorer
-        self.manual_scorer = scorer
-
         self.gui_data_interface.save_state()
 
         try:
-            self.manual_scorer.load_movie(self.media_file_name, self.media_type)
+            scorer.load_movie(self.media_file_name, self.media_type)
         except KeyError as ex:
             QMessageBox.warning(self, 'Unknown media type: ' + self.media_type,
                                 "Specify a movie, an image sequence, or norpix sequence.\nError message: {}".format(ex),
                                 QMessageBox.Ok)
             return
+        except Exception as ex:
+            self._report_load_failure(ex)
+            return
+
+        # Only now: after a failure the previous session stays available.
+        self.gui_data_interface.manual_scorer = scorer
+        self.manual_scorer = scorer
 
         # Run scorer in a proper thread so we can detect when it finishes
         import threading
@@ -665,6 +689,18 @@ class TabAnalysis(QWidget):
         self._scorer_poll_timer = QTimer(self)
         self._scorer_poll_timer.timeout.connect(self._check_scorer_finished)
         self._scorer_poll_timer.start(500)
+
+    def _report_load_failure(self, exc: Exception):
+        """Say what to do about a file that cannot be opened, and log why."""
+        name = Path(self.media_file_name).name
+        self.media_file_name = ''
+        self.mov_label.setText('Nothing loaded ...')
+        advice = VIDEO_ADVICE if self.media_type == 'Movie' else SEQUENCE_ADVICE
+        QMessageBox.warning(
+            self, 'Could not open the file',
+            "{} could not be opened.\n\n{}\n\n{}".format(
+                name, advice, log_exception(exc)),
+            QMessageBox.Ok)
 
     def _check_scorer_finished(self):
         """Called periodically to check if the scorer thread has ended."""
