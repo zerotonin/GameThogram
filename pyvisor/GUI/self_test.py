@@ -10,6 +10,7 @@ from pathlib import Path
 
 import av
 import numpy as np
+from PyQt5.QtCore import QTimer
 from PyQt5.QtWidgets import QApplication
 
 from pyvisor.GUI.error_report import log_exception, write_log
@@ -23,9 +24,17 @@ TEST_RATE = Fraction(30000, 1001)
 
 
 def run_self_test(app: QApplication, gui: MovScoreGUI) -> int:
-    """Check the running program; return the exit code (0 is a pass)."""
+    """Run the program as a user does, check it and return the exit code (0 is a pass).
+
+    The checks wait for the event loop: on macOS, handling events before it
+    runs can block for good when the program was started from a terminal.
+    """
+    QTimer.singleShot(0, lambda: app.exit(_check(gui)))
+    return app.exec_()
+
+
+def _check(gui: MovScoreGUI) -> int:
     try:
-        app.processEvents()
         _check_window(gui)
         _check_video()
     except Exception as exc:
