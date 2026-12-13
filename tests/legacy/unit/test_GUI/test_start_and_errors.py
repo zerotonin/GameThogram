@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import os
 import subprocess
+from pathlib import Path
 import sys
 import threading
 
@@ -42,9 +43,19 @@ def test_first_start_loads_the_default_settings(gui):
     assert all(animal.behaviours for animal in animals.values())
 
 
+def _with_source_path(environment: dict) -> dict:
+    """The program's own packages for a child process: the checkout root and src/.
+
+    pytest adds both to its own path; a child Python needs them in PYTHONPATH.
+    """
+    root = Path(__file__).resolve().parents[4]
+    paths = [str(root), str(root / "src"), environment.get("PYTHONPATH", "")]
+    return {**environment, "PYTHONPATH": os.pathsep.join(p for p in paths if p)}
+
+
 def _start_with_self_test(user_folder) -> int:
     command = [sys.executable, "-m", "pyvisor.GUI.run_gui", "--self-test"]
-    environment = {**os.environ, "GAMETHOGRAM_DATA_DIR": str(user_folder)}
+    environment = _with_source_path({**os.environ, "GAMETHOGRAM_DATA_DIR": str(user_folder)})
     return subprocess.run(command, env=environment, timeout=60, check=False).returncode
 
 
@@ -71,6 +82,7 @@ def test_start_does_not_search_the_fonts_of_the_computer(tmp_path):
     )
     environment = {k: v for k, v in os.environ.items() if k != "MPL_IGNORE_SYSTEM_FONTS"}
     environment["MPLCONFIGDIR"] = str(tmp_path)  # no font list from an earlier start
+    environment = _with_source_path(environment)
     result = subprocess.run([sys.executable, "-c", program], env=environment, timeout=60,
                             check=True, capture_output=True, text=True)
     assert result.stdout.splitlines()[-1] == "[]"

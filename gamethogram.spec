@@ -58,7 +58,7 @@ except Exception:
 
 a = Analysis(
     ["pyvisor/GUI/run_gui.py"],
-    pathex=[str(HERE)],
+    pathex=[str(HERE), str(HERE / "src")],  # the old program imports the new package
     binaries=[],
     datas=resource_datas + extra_datas,
     hiddenimports=[
@@ -137,7 +137,7 @@ if sys.platform == "darwin":
     app = BUNDLE(
         coll,
         name="GameThogram.app",
-        icon=str(RESOURCES / "gamethogram_logo.png"),
+        icon=str(RESOURCES / "gamethogram.icns"),
         bundle_identifier="nz.ac.otago.gamethogram",
         info_plist={
             "NSHighResolutionCapable": True,

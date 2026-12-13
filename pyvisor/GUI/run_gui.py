@@ -9,6 +9,8 @@ import pyvisor.GUI.start_setup  # noqa: F401  first: it prepares the imports bel
 from PyQt5.QtWidgets import QApplication
 from PyQt5.QtGui import QIcon
 
+from gamethogram.constants import APP_NAME, WINDOWS_APP_ID
+
 from pyvisor.GUI.error_report import ErrorReporter
 from pyvisor.GUI.main_gui import MovScoreGUI
 from pyvisor.GUI.self_test import run_self_test
@@ -28,6 +30,7 @@ def main():
     if is_self_test and "GAMETHOGRAM_DATA_DIR" not in os.environ:
         os.environ["GAMETHOGRAM_DATA_DIR"] = tempfile.mkdtemp(prefix="gamethogram-self-test-")
 
+    set_windows_app_id()
     app = QApplication(sys.argv)
     reporter = ErrorReporter(show_messages=not is_self_test)
     reporter.install()
@@ -39,13 +42,31 @@ def main():
     sys.exit(code)
 
 
+def set_windows_app_id() -> None:
+    """Give GameThogram its own taskbar button and icon on Windows (before any window)."""
+    if sys.platform == "win32":
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(WINDOWS_APP_ID)
+
+
+def configure_app(app: QApplication) -> None:
+    """The icon as the system shows it: window, taskbar, dock.
+
+    Wayland desktops take the taskbar icon from the desktop entry of this
+    name (gamethogram-desktop-entry); X11, Windows and macOS use the window icon.
+    """
+    app.setDesktopFileName(APP_NAME)
+    app.setWindowIcon(QIcon(str(resource_path('gamethogram_logo.png'))))
+
+
 def _run(app: QApplication, is_self_test: bool) -> int:
     """Open the main window and return the exit code once it is closed."""
     ensure_user_data_dir()
     tmp_icon_dir = ensure_tmp_icon_dir()
     reset_directory(tmp_icon_dir)
 
-    app.setWindowIcon(QIcon(str(resource_path('gamethogram_48.png'))))
+    configure_app(app)
 
     # ── Global dark theme ────────────────────────────────────────
     app.setStyleSheet("""
