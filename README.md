@@ -6,6 +6,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![DOI](https://zenodo.org/badge/725059593.svg)](https://doi.org/10.5281/zenodo.19324275)
 
+<p align="center"><img src="assets/logo/gamethogram_deer.svg" alt="GameThogram: a gamepad with a deer" width="360"></p>
+
 **Gamepad-driven ethogram annotation for animal behaviour research.**
 
 GameThogram is a desktop application for manually scoring animal behaviours in video recordings using a gamepad (Xbox, PlayStation) or keyboard. It is designed for ethologists and behavioural neuroscientists who need frame-accurate behavioural coding with real-time visual feedback.
@@ -36,6 +38,25 @@ If you prefer to install from source (e.g. for development), see [Installation](
 - **Built-in analysis** — behaviour percentages, bout durations (mean ± SD), and transition probability matrices (pseudo-log colour scale) per animal and globally
 - **Export** — annotation data as text, Excel, MATLAB, or pickle; analysis plots as CSV, PNG, or SVG (text as text in SVG); scored video overlay as MP4 or image sequence
 - **Portable settings** — save/load all animals, behaviours, colours, icons, and key bindings as a single JSON file
+
+## Ethogram presets
+
+The new program (in `src/gamethogram`, not yet in the download) ships ten behaviour lists from the literature as a starting point, one behind each animal logo in `assets/logo`. Every preset names its source; `src/gamethogram/resources/presets/` holds them as JSON, and `docs/developer/presets.md` says how to add one.
+
+| Logo | Preset | Source |
+|---|---|---|
+| deer | Red deer: accelerometer prototypes | Matthews, Matthews and Geurten, Comput. Electron. Agric. (in revision) |
+| fly | Drosophila: courtship and aggression of a male pair | Bastock and Manning 1955; Chen et al. 2002; Nilsen et al. 2004 |
+| pig | Pigs: group pen | Camerlink et al. 2015, Behav. Genet. 45 |
+| cow | Dairy cows: barn and outdoor | Bailoni et al. 2025, Front. Vet. Sci. 12 |
+| goat | Goats: social behaviour in the group pen | Schmitt et al. 2026, Front. Vet. Sci. 13; Andersen et al. 2011 |
+| cuttlefish | Cuttlefish: body patterns, postures and locomotion | López Galán et al. 2020, Front. Physiol. 11; Hanlon and Messenger 1988 |
+| frog | Clawed frogs: aquarium | Dias et al. 2022, J. Zool. Bot. Gard. 3 |
+| seal | Harbour seals: haul-out and mother-pup pairs | Wilson and Jones 2018, Biol. Environ. 118B; Gaspari 1994 |
+| ant | Ants: worker repertoire in the nest | Wilson 1976, Anim. Behav. 24 |
+| fish | Zebrafish: tank behaviours | Kalueff et al. 2013, Zebrafish 10 |
+
+The `notes` field of each file says how far its definitions were checked: the deer, fly and zebrafish definitions are paraphrased or condensed, not quoted, and the cuttlefish list carries names only.
 
 ## Installation
 
@@ -88,7 +109,7 @@ GameThogram works with any gamepad that pygame/SDL can detect. Plug in your cont
 
 The **"Set default movie bindings"** button provides one-click presets for **Xbox and PlayStation layouts only**. All other controllers (8BitDo, generic USB pads, Nintendo-style controllers, etc.) work perfectly well — you simply assign each button manually using the "assign button" dialog, which detects any button press, stick movement, or trigger pull on any recognised controller.
 
-### Tested controllers (25 March 2026)
+### Tested controllers (updated 13 December 2026)
 
 | Controller | Connection | OS | Status |
 |---|---|---|---|
@@ -99,6 +120,8 @@ The **"Set default movie bindings"** button provides one-click presets for **Xbo
 | CSL PS2-style clone | USB | Linux | ✅ Works out of the box |
 | 8BitDo Pro 3 | Bluetooth (S mode) | Linux | ✅ Works after Bluetooth pairing |
 | 8BitDo Pro 3 | USB cable | Linux | ❓ Not yet tested reliably |
+| Google Stadia Controller (Bluetooth firmware) | USB cable | Linux | ✅ Recognised by name; all 14 standard buttons report the right names (hardware test, December 2026) |
+| Google Stadia Controller (Bluetooth firmware) | Bluetooth | Linux | ✅ As by cable; pairs through the system's Bluetooth settings |
 
 ### 8BitDo Pro 3 via Bluetooth
 
@@ -136,7 +159,10 @@ MP4 (H.264) is the recommended format. Convert MKV, WebM, WMV, MPG, FLV and M4V 
 
 ```
 GameThogram/
+├── assets/logo/                # Logos as SVG; the master file has one layer per animal
 ├── src/gamethogram/            # The new program, work in progress
+│   ├── presets.py              # Reads and checks the ethogram presets
+│   └── resources/presets/      # Ten ethogram presets (JSON), one per logo
 ├── pyvisor/                    # The current program (internal name kept for compatibility)
 │   ├── GUI/                    # PyQt5 interface
 │   │   ├── model/              # Data model (Animal, Behaviour, KeyBindings, …)
@@ -156,7 +182,7 @@ GameThogram/
 │   ├── dataIO.py               # Save/load/export
 │   └── user_input_control.py   # Input dispatch
 ├── docs/                       # Sphinx documentation source
-├── scripts/                    # The gate (redteam.sh) and its tools, test videos
+├── scripts/                    # The gate (redteam.sh) and its tools, test videos, logo tracer
 ├── tests/                      # Tests; those of the current program are in tests/legacy
 ├── pyproject.toml              # Packaging, dependencies, ruff + pytest config
 ├── CITATION.cff                # How to cite (Zenodo DOI)
