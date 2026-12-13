@@ -4,7 +4,7 @@
 [![Documentation](https://github.com/zerotonin/GameThogram/actions/workflows/docs.yml/badge.svg)](https://zerotonin.github.io/GameThogram)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![DOI](https://zenodo.org/badge/725059593.svg)](https://doi.org/10.5281/zenodo.19324275)
 
 **Gamepad-driven ethogram annotation for animal behaviour research.**
@@ -42,7 +42,7 @@ If you prefer to install from source (e.g. for development), see [Installation](
 
 ### Prerequisites
 
-- Python 3.9 or later
+- Python 3.11 or later
 - A working display (GameThogram uses PyQt5 for the configuration GUI and pygame for the scoring window)
 
 ### Install from source
@@ -172,7 +172,7 @@ GameThogram/
 
 ## Troubleshooting
 
-- **GUI does not start** — verify PyQt5 is installed and you are using Python 3.9+
+- **GUI does not start** — verify PyQt5 is installed and you are using Python 3.11+
 - **Controller not detected** — confirm the OS recognises the gamepad (`jstest-gtk` on Linux); plug in before launching
 - **Video won't load** — convert it to MP4 (H.264); when running from source, also check that PyAV is installed: `pip install av`
 - **An error message appeared** — its details are in `gamethogram.log` in the settings folder below

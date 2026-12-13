@@ -13,6 +13,10 @@ Hot-fix release. Please update every computer you score on: version 0.1.1 and ea
 - **Unexpected errors show a message** and are written to `gamethogram.log` in the settings folder. Before, the program closed without a word.
 - **The open dialog offers only the video types that open:** MP4, MOV and AVI. Convert other types to MP4 (H.264).
 
+### Changed
+
+- Running from source now needs Python 3.11 or later. The downloads are not affected.
+
 ### Data scored with an earlier version
 
 - Your scores are kept. Resume files next to your videos are still read.

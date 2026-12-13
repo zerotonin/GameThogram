@@ -9,7 +9,7 @@ dependencies:
   - pandas
   - scipy
   - pillow
-  - matplotlib
+  - matplotlib>=3.11
   - pims
   - tqdm
   - ffmpeg

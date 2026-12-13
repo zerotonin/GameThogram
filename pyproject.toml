@@ -8,7 +8,7 @@ version = "0.1.2"
 description = "Desktop toolkit for manual ethology scoring with gamepad support."
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 keywords = [
     "ethology",
     "ethogram",
@@ -28,8 +28,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
@@ -40,7 +38,7 @@ dependencies = [
     "pillow",
     "pygame>=2.0",
     "numpy",
-    "matplotlib",
+    "matplotlib>=3.11",  # the first that can skip the fonts of the computer
     "pims",
     "av",
     "pandas",
@@ -84,7 +82,7 @@ include = ["pyvisor", "pyvisor.*"]
 # └────────────────────────────────────────────────────────────┘
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py311"
 extend-exclude = [
     "docs",
     "executables",

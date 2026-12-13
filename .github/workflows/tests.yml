@@ -8,11 +8,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04  # the newest one that offers Python 3.9
+    runs-on: ubuntu-24.04  # a fixed version, so that it does not change by itself
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]
 
     env:
       # Run Qt and pygame headless on the CI runner.
