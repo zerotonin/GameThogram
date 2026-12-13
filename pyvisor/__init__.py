@@ -6,11 +6,9 @@ with built-in analysis and export capabilities.
 """
 from __future__ import annotations
 
-from importlib.metadata import PackageNotFoundError, version
-
 try:
-    __version__ = version("pyvisor")
-except PackageNotFoundError:  # package not installed (e.g. running from a source checkout)
-    __version__ = "0.1.2"
+    from pyvisor._version import __version__  # written when the program is built or installed
+except ImportError:
+    __version__ = "unknown (source folder, not installed)"
 
 __all__ = ["__version__"]

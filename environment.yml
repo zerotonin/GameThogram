@@ -17,8 +17,7 @@ dependencies:
   - pytest
   - pip:
       - pygame>=2.1.3
-      - av>=10.0.0
-      - dill
+      - av>=18
       - xlsxwriter
       - appdirs
  

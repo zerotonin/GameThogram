@@ -10,12 +10,20 @@ Output goes to dist/GameThogram/
 import sys
 from pathlib import Path
 
+from setuptools_scm import get_version
+
 block_cipher = None
 
 # ── Paths ──────────────────────────────────────────────────
 HERE = Path(SPECPATH)
 RESOURCES = HERE / "pyvisor" / "resources"
 ICON_ICO = str(RESOURCES / "gamethogram.ico")
+
+# ── Version ────────────────────────────────────────────────
+# From the git tag; also writes the file that the built program reads.
+VERSION = get_version(
+    relative_to=str(HERE / "pyproject.toml"), version_file="pyvisor/_version.py"
+)
 
 # ── Collect all resource files (icons, logos) ──────────────
 resource_datas = []
@@ -35,7 +43,7 @@ from PyInstaller.utils.hooks import collect_data_files, copy_metadata
 # ── Collect package metadata that importlib.metadata needs ─
 extra_datas = []
 for pkg in ('imageio', 'pims', 'av', 'numpy', 'pandas', 'matplotlib',
-            'PIL', 'pillow', 'scipy', 'tqdm', 'xlsxwriter', 'dill',
+            'PIL', 'pillow', 'scipy', 'tqdm', 'xlsxwriter',
             'appdirs', 'pygame'):
     try:
         extra_datas += copy_metadata(pkg)
@@ -82,7 +90,6 @@ a = Analysis(
         "matplotlib.backends.backend_agg",
         "numpy",
         "pandas",
-        "dill",
         "pkg_resources.extern",
     ],
     hookspath=[],
@@ -134,6 +141,6 @@ if sys.platform == "darwin":
         bundle_identifier="nz.ac.otago.gamethogram",
         info_plist={
             "NSHighResolutionCapable": True,
-            "CFBundleShortVersionString": "0.1.2",
+            "CFBundleShortVersionString": VERSION.split("+")[0],
         },
     )

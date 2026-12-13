@@ -20,6 +20,7 @@ python -m pip show pyinstaller > /dev/null 2>&1 || {
     echo "Installing PyInstaller..."
     pip install pyinstaller
 }
+python -m pip show setuptools-scm > /dev/null 2>&1 || pip install setuptools-scm
 
 # Clean previous builds
 rm -rf build/ dist/

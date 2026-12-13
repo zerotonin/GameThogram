@@ -1,5 +1,6 @@
 """Sphinx configuration for pyVISOR documentation."""
 
+from importlib import metadata
 import sys
 from pathlib import Path
 
@@ -8,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 project = "GameThogram"
 author = "Bart Geurten, Ilyas Kuhlemann"
-release = "0.1.2"
+release = metadata.version("pyvisor")
 version = release
 
 extensions = [
@@ -30,7 +31,6 @@ autodoc_mock_imports = [
     "pandas",
     "scipy",
     "PIL",
-    "dill",
     "xlsxwriter",
     "appdirs",
     "imageio",
