@@ -41,22 +41,23 @@ def test_answer_of_a_person_passes_and_gives_the_delay():
 
 
 @pytest.mark.parametrize(
-    ("bouts", "n_found", "n_extra"),
+    ("bouts", "n_found", "n_extra", "is_passed"),
     [
-        ([], 0, 0),
-        (late(9)[1:], 9, 0),  # one missed
-        ([*late(9), (20, 25)], 10, 1),  # one press too many
-        (late(25), 0, 10),  # far too late
-        (late(16), 10, 0),  # every time half a second late: the computer is too slow
-        ([(first - 1, last) for first, last in CUES], 0, 10),  # before the square appears
-        ([(99, 110), (112, 143), *late(9)[1:]], 10, 1),  # broken in two
-        ([(99, N_PICTURES - 1)], 0, 1),  # never let go
+        ([], 0, 0, False),
+        (late(9)[2:], 8, 0, True),  # two missed: people do that
+        (late(9)[3:], 7, 0, False),
+        ([*late(9), (20, 25)], 10, 1, True),  # one press too many
+        (late(25), 0, 10, False),  # far too late
+        (late(16), 10, 0, False),  # every time half a second late: the computer is too slow
+        ([(first - 1, last) for first, last in CUES], 0, 10, False),  # before the square appears
+        ([(99, 110), (112, 143), *late(9)[1:]], 10, 1, True),  # broken in two
+        ([(99, N_PICTURES - 1)], 0, 1, False),  # never let go
     ],
 )
-def test_mistakes_are_noticed(bouts, n_found, n_extra):
+def test_mistakes_are_counted(bouts, n_found, n_extra, is_passed):
     result = check_cues(score(bouts))
     assert (result.n_found, result.n_extra) == (n_found, n_extra)
-    assert not result.is_passed
+    assert result.is_passed == is_passed
 
 
 def test_squares_leave_time_to_react():

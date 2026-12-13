@@ -39,6 +39,7 @@ STRIP_HEIGHT, LINE_HEIGHT, SQUARE_SIDE = 48, 6, 160
 GREY, WHITE, ORANGE = 60, 255, (230, 159, 0)
 # A person needs 0.2 to 0.4 s. More at one square is a slip, at most squares a slow computer.
 LONGEST_DELAY_S, LONGEST_MEDIAN_S = 0.8, 0.5
+LEAST_FOUND = 8  # the test is about the program; people let go too early now and then
 H264 = {"bf": "2", "g": "60"}
 STRIP = VideoSpec("strip", "", size=(SIZE[0], STRIP_HEIGHT))
 
@@ -54,8 +55,7 @@ class CueResult:
 
     @property
     def is_passed(self) -> bool:
-        is_complete = self.n_found == len(CUES) and self.n_extra == 0
-        return is_complete and max(self.medians) <= LONGEST_MEDIAN_S
+        return self.n_found >= LEAST_FOUND and max(self.medians) <= LONGEST_MEDIAN_S
 
     @property
     def medians(self) -> tuple[float, float]:
