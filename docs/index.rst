@@ -1,20 +1,16 @@
-GameThogram Documentation
-=========================
+GameThogram
+===========
 
-.. image:: _static/gamethogram_128.png
-   :align: center
-   :alt: GameThogram logo
-
-Gamepad-driven ethogram annotation for animal behaviour research.
+Gamepad-driven ethogram annotation for animal behaviour research: score
+animal behaviours in video recordings frame by frame with a gamepad or the
+keyboard, review and export the result.
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
+   getting_started
    api/modules
-
-.. automodule:: pyvisor
-   :members:
 
 Indices and tables
 ==================

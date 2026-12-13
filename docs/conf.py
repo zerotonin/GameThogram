@@ -45,9 +45,10 @@ templates_path = ["_templates"]
 exclude_patterns = ["_build"]
 
 html_theme = "sphinx_rtd_theme"
-html_static_path = ["_static"]
-html_logo = "_static/gamethogram_128.png"
-html_favicon = "_static/gamethogram_128.png"
+html_static_path = []
+# The logo and the app icon of the package, so there is one copy of each.
+html_logo = "../assets/logo/gamethogram_deer.svg"
+html_favicon = "../src/gamethogram/resources/icons/gamethogram.svg"
 html_theme_options = {
     "logo_only": False,
     "display_version": True,

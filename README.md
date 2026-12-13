@@ -1,12 +1,10 @@
-# GameThogram
+# <img src="src/gamethogram/resources/icons/gamethogram.svg" alt="GameThogram icon" height="40"> GameThogram
 [![Tests](https://github.com/zerotonin/GameThogram/actions/workflows/tests.yml/badge.svg)](https://github.com/zerotonin/GameThogram/actions/workflows/tests.yml)
 [![Documentation](https://github.com/zerotonin/GameThogram/actions/workflows/docs.yml/badge.svg)](https://zerotonin.github.io/GameThogram)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![DOI](https://zenodo.org/badge/725059593.svg)](https://doi.org/10.5281/zenodo.19324275)
-
-<p align="center"><img src="assets/logo/gamethogram_deer.svg" alt="GameThogram: a gamepad with a deer" width="360"></p>
 
 **Gamepad-driven ethogram annotation for animal behaviour research.**
 
@@ -23,6 +21,8 @@ GameThogram is a desktop application for manually scoring animal behaviours in v
 | Windows | `GameThogram-Windows.zip` | Unzip, run `GameThogram.exe` |
 | macOS | `GameThogram-macOS.zip` | Unzip and start; then allow it under System Settings → Privacy & Security → Open Anyway |
 | Linux | `GameThogram-Linux.tar.gz` | Extract, run `./GameThogram` |
+
+Entries in the Start menu, the Launchpad or the app menu need an installer; installers come with version 1.0. Until then the unzipped program is started from its folder; its window carries the GameThogram icon in the task bar and the dock.
 
 If you prefer to install from source (e.g. for development), see [Installation](#installation) below.
 
@@ -95,6 +95,8 @@ pip install -e .
 gamethogram       # launch from anywhere after install
 ```
 
+On GNOME and other Wayland desktops the task bar shows the GameThogram icon only once its desktop entry is installed: run `gamethogram-desktop-entry` once (it also adds GameThogram to the app menu; `--remove` takes it out again; run it again after installing GameThogram in another environment). Windows, macOS and X11 show the icon without it.
+
 ### Workflow
 
 1. **Behaviours tab** — define animals and their behaviours; pick icons, colours, and compatibility
@@ -161,8 +163,10 @@ MP4 (H.264) is the recommended format. Convert MKV, WebM, WMV, MPG, FLV and M4V 
 GameThogram/
 ├── assets/logo/                # Logos as SVG; the master file has one layer per animal
 ├── src/gamethogram/            # The new program, work in progress
+│   ├── constants.py            # Names, icon, brand colours
+│   ├── desktop_entry.py        # gamethogram-desktop-entry: icon and app-menu entry on Linux
 │   ├── presets.py              # Reads and checks the ethogram presets
-│   └── resources/presets/      # Ten ethogram presets (JSON), one per logo
+│   └── resources/              # The app icon (icons/) and ten ethogram presets (presets/)
 ├── pyvisor/                    # The current program (internal name kept for compatibility)
 │   ├── GUI/                    # PyQt5 interface
 │   │   ├── model/              # Data model (Animal, Behaviour, KeyBindings, …)
