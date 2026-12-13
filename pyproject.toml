@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyvisor"
-version = "0.1.2"
+dynamic = ["version"]  # from the git tag
 description = "Desktop toolkit for manual ethology scoring with gamepad support."
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -43,13 +43,31 @@ dependencies = [
     "av",
     "pandas",
     "scipy",
-    "dill",
     "xlsxwriter",
     "PyQt5",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-qt", "ruff>=0.6", "tqdm"]
+dev = [
+    "av==18.1.1",  # the expected failures in tests/legacy hold for these two
+    "pims==0.7",
+    "pytest",
+    "pytest-qt",
+    "tqdm",
+]
+
+# What the new code in src/ needs, without the packages of the old program:
+#     pip install --group gate
+[dependency-groups]
+gate = [
+    "av==19.1.0",
+    "import-linter==2.17",
+    "numpy",
+    "pytest",
+    "ruff==0.17.7",
+    "setuptools-scm",
+    "vulture==2.16",
+]
 
 [project.urls]
 Homepage = "https://github.com/zerotonin/GameThogram"
@@ -77,29 +95,72 @@ include = ["pyvisor", "pyvisor.*"]
 ]
 "pyvisor.resources" = ["**/*"]
 
+[tool.setuptools.exclude-package-data]
+pyvisor = ["ruff.toml"]
+
+[tool.setuptools_scm]
+version_file = "pyvisor/_version.py"  # for the built program, not tracked
+fallback_version = "0+unknown"  # a copy with neither git nor .git_archival.txt filled in
+
 # ┌────────────────────────────────────────────────────────────┐
-# │ Ruff  « linter baseline — default rules, ratchet up later » │
+# │ Ruff  « house rules for new code »                         │
 # └────────────────────────────────────────────────────────────┘
+# The old program keeps its own rules: see ruff_legacy.toml and the ruff.toml
+# in pyvisor/, tests/legacy/ and validation/.
 [tool.ruff]
 line-length = 100
-target-version = "py311"
-extend-exclude = [
-    "docs",
-    "executables",
-    "scripts/add_docs.py",
-    "tests/testOpenCV4MHandRec.py",
-]
+target-version = "py311"  # the tools also run next to the old program
+src = ["src", "scripts", "tests"]
+extend-exclude = ["docs", "executables", "scripts/add_docs.py", "gamethogram.spec"]
 
 [tool.ruff.lint]
-# Conservative starting set (pyflakes + the pycodestyle logic/import rules).
-# Stylistic and modernisation families (I, UP, B, W) can be enabled
-# incrementally once the codebase has been swept for each.
-select = ["E4", "E7", "E9", "F"]
+select = [
+    "E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "C90", "PLR", "ANN", "PLW1514", "T20",
+]
+# PLW1514 (text I/O without encoding) is a preview rule; only preview rules
+# that are named here are switched on.
+preview = true
+explicit-preview-rules = true
 
 [tool.ruff.lint.per-file-ignores]
-# Qt convenience star-imports are idiomatic in the icon-gallery widgets.
-"pyvisor/GUI/icon_gallery/*.py" = ["F403", "F405", "E402"]
-"tests/**" = ["F401", "F403", "F405", "F811", "E402"]
+"tests/**" = ["ANN", "PLR2004", "PLR0913", "PLR0917"]
+"tests/legacy_tools/**" = ["T20"]
+"scripts/**" = ["T20"]  # they report to the terminal
 
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 3  # ruff does not count self
+max-branches = 10
+max-statements = 30
+max-returns = 6
+
+[tool.ruff.lint.isort]
+known-first-party = ["gamethogram", "pyvisor"]
+required-imports = ["from __future__ import annotations"]
+
+# ┌────────────────────────────────────────────────────────────┐
+# │ Other checks of the gate  « scripts/redteam.sh »           │
+# └────────────────────────────────────────────────────────────┘
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# src first, so that the gate tests this checkout and not an installed copy.
+pythonpath = ["src", "scripts", "."]
+addopts = "-ra"
+
+[tool.vulture]
+paths = ["src", "scripts"]
+exclude = ["add_docs.py"]
+min_confidence = 80
+
+[tool.importlinter]
+root_package = "gamethogram"
+include_external_packages = true
+
+# The contract of a layer is added with the first module of that layer.
+[[tool.importlinter.contracts]]
+name = "The new program uses nothing of the old one"
+type = "forbidden"
+source_modules = ["gamethogram"]
+forbidden_modules = ["pyvisor", "PyQt5", "pims"]

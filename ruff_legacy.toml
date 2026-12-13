@@ -1,0 +1,9 @@
+# The rules of the old program, unchanged since June 2026. Deleted with pyvisor.
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[format]
+exclude = ["*"]

@@ -1,0 +1,8 @@
+# The gate runs in bash on every system, also in a checkout made on Windows.
+*.sh text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+# Golden files are data: never change their line endings.
+tests/fixtures/** -text
+# Filled in by git for source archives (GitHub ZIP, Zenodo), which have no tags.
+.git_archival.txt export-subst

@@ -7,3 +7,13 @@ venv
 patch.diff
 .vscode/*
 build/*
+
+# Written from the git tag when the program is installed or built
+pyvisor/_version.py
+
+# Private names for the path audit (see scripts/file_audit.py)
+scripts/path_audit_local.txt
+
+.pytest_cache
+.ruff_cache
+.import_linter_cache

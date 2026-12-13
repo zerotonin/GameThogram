@@ -1,0 +1,4 @@
+extend = "../../ruff_legacy.toml"
+
+[lint.per-file-ignores]
+"**" = ["F401", "F403", "F405", "F811", "E402"]

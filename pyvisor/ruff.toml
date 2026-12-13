@@ -1,0 +1,6 @@
+extend = "../ruff_legacy.toml"
+extend-exclude = ["_version.py"]
+
+[lint.per-file-ignores]
+# Qt convenience star-imports are idiomatic in the icon-gallery widgets.
+"GUI/icon_gallery/*.py" = ["F403", "F405", "E402"]
