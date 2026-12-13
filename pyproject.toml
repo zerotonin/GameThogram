@@ -68,6 +68,14 @@ gate = [
     "setuptools-scm",
     "vulture==2.16",
 ]
+# The trial programs in spikes/, until the new window exists (S6):
+#     pip install --group spike
+spike = [
+    { include-group = "gate" },
+    "pygame-ce==2.5.8",
+    "pyinstaller==6.22.3",
+    "PySide6-Essentials==6.12.1",
+]
 
 [project.urls]
 Homepage = "https://github.com/zerotonin/GameThogram"

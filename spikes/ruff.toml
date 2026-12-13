@@ -1,0 +1,5 @@
+# The spikes report to the terminal.
+extend = "../pyproject.toml"
+
+[lint]
+extend-ignore = ["T20"]

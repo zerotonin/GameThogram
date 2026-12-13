@@ -32,7 +32,7 @@ step "ruff format"
 python -m ruff format --check .
 
 step "module size, function size, UTF-8 text I/O"
-python scripts/lean_check.py src scripts tests
+python scripts/lean_check.py src scripts spikes tests
 
 step "import contracts"
 (cd src && lint-imports --no-cache ../pyproject.toml)
