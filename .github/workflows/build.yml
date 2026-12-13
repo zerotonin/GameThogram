@@ -93,6 +93,22 @@ jobs:
         shell: bash
         run: cat "$RUNNER_TEMP/empty-user-folder/gamethogram.log" || echo "no log file"
 
+      # Where does it hang, and does it also hang when started as Finder does?
+      - name: Examine a failed self-test (macOS)
+        if: failure() && runner.os == 'macOS'
+        timeout-minutes: 5
+        env:
+          GAMETHOGRAM_DATA_DIR: ${{ runner.temp }}/examine-terminal
+        run: |
+          dist/GameThogram/GameThogram --self-test &
+          sleep 30
+          sample $! 3 -file "$RUNNER_TEMP/sample.txt" && head -n 400 "$RUNNER_TEMP/sample.txt" || true
+          kill -9 $! || true
+          finder="$RUNNER_TEMP/examine-finder"
+          open -W --env GAMETHOGRAM_DATA_DIR="$finder" dist/GameThogram.app --args --self-test || true
+          echo "== log of the start as Finder does it"
+          cat "$finder/gamethogram.log" || echo "no log file"
+
       - name: Package
         run: ${{ matrix.package_cmd }}
         shell: bash
