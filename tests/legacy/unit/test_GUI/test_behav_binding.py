@@ -1,4 +1,5 @@
 from pyvisor.GUI.model.behaviour import Behaviour
+from tests.legacy_tools.marks import not_on_windows
 
 
 def test_to_dict():
@@ -19,6 +20,7 @@ def test_to_dict():
     assert 'key_bindings' in d
 
 
+@not_on_windows
 def test_from_dict():
     d = {
         'animal': 1,
@@ -46,6 +48,7 @@ def test_from_dict():
     assert behav.label == 'A1_chill'
 
 
+@not_on_windows
 def test_roundtrip():
     """to_dict → from_dict should preserve all fields."""
     original = Behaviour(

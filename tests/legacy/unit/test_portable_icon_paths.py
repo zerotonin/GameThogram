@@ -1,13 +1,5 @@
-import sys
-
-import pytest
-
 from pyvisor.resources import icons_root, portable_icon_path, resolve_icon_path
-
-# The old program writes icon paths with backslashes on Windows and does not
-# recognise paths from other systems there.
-not_on_windows = pytest.mark.xfail(sys.platform == "win32", strict=True, raises=AssertionError,
-                                   reason="icon paths are not portable on Windows")
+from tests.legacy_tools.marks import not_on_windows
 
 
 @not_on_windows
