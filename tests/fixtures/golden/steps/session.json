@@ -1,0 +1,43 @@
+{
+  "about": "One animal, paused, stepped by 1 and 10 frames in both directions, with delete.",
+  "n_frames": 120,
+  "rate": "25",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    }
+  },
+  "actions": [
+    [0, "A0_walk"],
+    [0, "changeFrameNoHigh1"],
+    [1, "changeFrameNoHigh1"],
+    [2, "changeFrameNoHigh10"],
+    [12, "A0_walk"],
+    [12, "changeFrameNoHigh10"],
+    [22, "A0_rest"],
+    [22, "A0_groom"],
+    [22, "changeFrameNoHigh1"],
+    [23, "A0_walk"],
+    [23, "changeFrameNoHigh1"],
+    [24, "changeFrameNoLow10"],
+    [14, "A0_rest"],
+    [14, "changeFrameNoLow1"],
+    [13, "changeFrameNoLow1"],
+    [12, "A0_rest"],
+    [12, "A0_delete"],
+    [12, "changeFrameNoLow1"],
+    [11, "changeFrameNoHigh10"],
+    [21, "A0_delete"],
+    [21, "changeFrameNoHigh10"],
+    [31, "A0_groom"],
+    [31, "changeFrameNoHigh1"],
+    [32, "stopToggle"],
+    [0, "changeFrameNoHigh1"]
+  ]
+}

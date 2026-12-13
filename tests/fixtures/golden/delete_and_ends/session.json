@@ -1,0 +1,54 @@
+{
+  "about": "Two animals. Steps beyond both ends, direction changed while paused, delete for one animal while the other is scored, played back until the video stops at the first picture.",
+  "n_frames": 120,
+  "rate": "25",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    },
+    "animal_1": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    }
+  },
+  "actions": [
+    [0, "A1_rest"],
+    [0, "changeFrameNoLow10"],
+    [0, "toggleRunMov"],
+    [5, "A0_walk"],
+    [30, "toggleRunMov"],
+    [30, "A0_walk"],
+    [30, "A1_rest"],
+    [30, "changeFrameNoHigh10"],
+    [40, "changeFrameNoHigh10"],
+    [50, "changeFrameNoHigh10"],
+    [60, "changeFrameNoHigh10"],
+    [70, "changeFrameNoHigh10"],
+    [80, "changeFrameNoHigh10"],
+    [90, "changeFrameNoHigh10"],
+    [100, "changeFrameNoHigh10"],
+    [110, "changeFrameNoHigh10"],
+    [119, "A1_walk"],
+    [119, "changeFrameNoHigh10"],
+    [119, "A1_walk"],
+    [119, "changeFrameNoLow10"],
+    [109, "runMovReverse"],
+    [109, "A1_groom"],
+    [109, "toggleRunMov"],
+    [25, "A0_delete"],
+    [16, "A0_delete"],
+    [12, "A1_groom"],
+    [8, "A0_groom"]
+  ]
+}

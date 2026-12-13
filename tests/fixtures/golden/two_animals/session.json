@@ -1,0 +1,39 @@
+{
+  "about": "Two animals, played to the last picture with behaviours still switched on.",
+  "n_frames": 120,
+  "rate": "30",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    },
+    "animal_1": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    }
+  },
+  "actions": [
+    [0, "toggleRunMov"],
+    [10, "A0_walk"],
+    [15, "A1_walk"],
+    [30, "A0_walk"],
+    [30, "A0_rest"],
+    [40, "A0_groom"],
+    [45, "A1_rest"],
+    [60, "A0_groom"],
+    [70, "A0_rest"],
+    [80, "A1_rest"],
+    [100, "A0_walk"],
+    [110, "A1_groom"]
+  ]
+}

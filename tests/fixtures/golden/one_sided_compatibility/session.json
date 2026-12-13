@@ -1,0 +1,26 @@
+{
+  "about": "One animal whose settings allow rest with groom, but not groom with rest.",
+  "n_frames": 120,
+  "rate": "30",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": []
+    }
+  },
+  "actions": [
+    [0, "A0_rest"],
+    [0, "changeFrameNoHigh1"],
+    [1, "A0_groom"],
+    [1, "changeFrameNoHigh1"],
+    [2, "changeFrameNoHigh1"],
+    [3, "A0_rest"],
+    [3, "changeFrameNoHigh1"],
+    [4, "changeFrameNoHigh1"],
+    [5, "A0_groom"],
+    [5, "changeFrameNoHigh1"]
+  ]
+}

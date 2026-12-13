@@ -1,0 +1,35 @@
+{
+  "about": "One animal, played forward and back at changed speeds, with delete and a jump while playing.",
+  "n_frames": 120,
+  "rate": "30000/1001",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    }
+  },
+  "actions": [
+    [0, "toggleRunMov"],
+    [5, "changeFPShigh"],
+    [10, "A0_walk"],
+    [30, "runMovReverse"],
+    [20, "A0_delete"],
+    [12, "A0_delete"],
+    [8, "runMovForward"],
+    [25, "A0_rest"],
+    [40, "A0_rest"],
+    [50, "toggleRunMov"],
+    [50, "changeFPSlow"],
+    [50, "changeFrameNoHigh10"],
+    [60, "toggleRunMov"],
+    [70, "A0_groom"],
+    [75, "changeFrameNoHigh10"],
+    [90, "A0_groom"],
+    [100, "toggleRunMov"]
+  ]
+}

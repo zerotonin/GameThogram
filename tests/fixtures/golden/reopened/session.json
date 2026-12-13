@@ -1,0 +1,28 @@
+{
+  "about": "One animal, scored, closed, and scored on after the resume file was read.",
+  "n_frames": 120,
+  "rate": "30",
+  "animals": {
+    "animal_0": {
+      "rest": [
+        "groom"
+      ],
+      "walk": [],
+      "groom": [
+        "rest"
+      ]
+    }
+  },
+  "actions": [
+    [0, "toggleRunMov"],
+    [10, "A0_walk"],
+    [20, "A0_walk"],
+    [30, "toggleRunMov"]
+  ],
+  "actions_after_reopening": [
+    [0, "toggleRunMov"],
+    [15, "A0_rest"],
+    [25, "A0_rest"],
+    [40, "toggleRunMov"]
+  ]
+}
