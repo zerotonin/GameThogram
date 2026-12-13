@@ -86,13 +86,16 @@ Issues = "https://github.com/zerotonin/GameThogram/issues"
 [project.scripts]
 gamethogram = "pyvisor.GUI.run_gui:main"
 pyvisor = "pyvisor.GUI.run_gui:main"
+gamethogram-desktop-entry = "gamethogram.desktop_entry:main"
 
 [project.gui-scripts]
 gamethogram-gui = "pyvisor.GUI.run_gui:main"
 pyvisor-gui = "pyvisor.GUI.run_gui:main"
 
+# The old program at the root, the new one under src/, until the old one is deleted (S10).
 [tool.setuptools.packages.find]
-include = ["pyvisor", "pyvisor.*"]
+where = [".", "src"]
+include = ["pyvisor", "pyvisor.*", "gamethogram", "gamethogram.*"]
 
 [tool.setuptools.package-data]
 "pyvisor.GUI" = [
@@ -102,6 +105,7 @@ include = ["pyvisor", "pyvisor.*"]
     "xwing.png",
 ]
 "pyvisor.resources" = ["**/*"]
+gamethogram = ["resources/**/*"]
 
 [tool.setuptools.exclude-package-data]
 pyvisor = ["ruff.toml"]
@@ -134,6 +138,7 @@ explicit-preview-rules = true
 "tests/**" = ["ANN", "PLR2004", "PLR0913", "PLR0917"]
 "tests/legacy_tools/**" = ["T20"]
 "scripts/**" = ["T20"]  # they report to the terminal
+"src/gamethogram/desktop_entry.py" = ["T20"]  # a command line tool; it reports to the terminal
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
