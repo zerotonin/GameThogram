@@ -182,7 +182,7 @@ GameThogram/
 │   ├── dataIO.py               # Save/load/export
 │   └── user_input_control.py   # Input dispatch
 ├── docs/                       # Sphinx documentation source
-├── scripts/                    # The gate (redteam.sh) and its tools, test videos, logo tracer
+├── scripts/                    # The gate (redteam.sh) and its tools, test videos
 ├── tests/                      # Tests; those of the current program are in tests/legacy
 ├── pyproject.toml              # Packaging, dependencies, ruff + pytest config
 ├── CITATION.cff                # How to cite (Zenodo DOI)

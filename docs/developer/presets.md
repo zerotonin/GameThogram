@@ -44,9 +44,10 @@ its name and the field that is wrong.
 ## Adding a preset: three places
 
 1. The JSON file in `src/gamethogram/resources/presets/<logo>.json`.
-2. The logo `assets/logo/gamethogram_<logo>.svg`. A traced one needs its
-   picture in `SOURCES` of `scripts/trace_logo.py`, which rebuilds every logo
-   from the same controller; a drawn one goes straight into the folder.
+2. The logo `assets/logo/gamethogram_<logo>.svg`: the controller group of an
+   existing file with the animal group replaced, same viewBox. (The present
+   files were traced from pictures with a lab-internal tool, outside the
+   repository.)
 3. The table in `README.md`.
 
 `tests/test_presets.py` checks every file: it loads, its logo exists, every
