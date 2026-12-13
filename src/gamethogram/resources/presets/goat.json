@@ -1,0 +1,72 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Goats: social behaviour in the group pen",
+  "logo": "goat",
+  "species": "Capra hircus",
+  "sources": [
+    {
+      "citation": "Schmitt O, Schmitz-Lamping D, Luehken G, Trei G, Koenig von Borstel U. An exploratory study comparing the social behavior of intersex and female goats. Frontiers in Veterinary Science 2026;13:1895618, Table 1.",
+      "doi": "10.3389/fvets.2026.1895618"
+    },
+    {
+      "citation": "Andersen IL, Roussel S, Ropstad E, Braastad BO, Steinheim G, Janczak AM, Joergensen GM, Boee KE. Social instability increases aggression in groups of dairy goats, but with minor consequences for the goats' growth, kid production and development. Applied Animal Behaviour Science 2011;134:136-143.",
+      "doi": "10.1016/j.applanim.2011.08.003"
+    }
+  ],
+  "notes": "Agonistic and affiliative behaviours of group-housed goats, scored with performer and receiver. A starting point: the pen ethogram of the partner project replaces it when it arrives (2027).",
+  "animals": [
+    "Goat"
+  ],
+  "behaviours": [
+    {
+      "name": "Displacement",
+      "group": "agonistic",
+      "kind": "event",
+      "definition": "Threatens (lowers head, presents horns) or drives another goat away without physical contact.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Head-butting",
+      "group": "agonistic",
+      "kind": "event",
+      "definition": "Strikes another goat with the head.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Pushing",
+      "group": "agonistic",
+      "kind": "event",
+      "definition": "Shoves another goat with the head or body.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Biting",
+      "group": "agonistic",
+      "kind": "event",
+      "definition": "Quick mouth contact with a body part of another goat.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Licking",
+      "group": "affiliative",
+      "kind": "state",
+      "definition": "Licks or grooms another goat.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Rubbing",
+      "group": "affiliative",
+      "kind": "state",
+      "definition": "Rubs head or neck gently against another goat.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Lying together",
+      "group": "affiliative",
+      "kind": "state",
+      "definition": "Rests in physical contact with another goat; the performer lay down next to the other.",
+      "colour": "#cc79a7"
+    }
+  ]
+}

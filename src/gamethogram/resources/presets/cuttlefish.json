@@ -1,0 +1,352 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Cuttlefish: body patterns, postures and locomotion",
+  "logo": "cuttlefish",
+  "species": "Sepia plangon",
+  "sources": [
+    {
+      "citation": "Lopez Galan A, Chung W-S, Marshall NJ. Dynamic courtship signals and mate preferences in Sepia plangon. Frontiers in Physiology 2020;11:845, Table 1.",
+      "doi": "10.3389/fphys.2020.00845"
+    },
+    {
+      "citation": "Hanlon RT, Messenger JB. Adaptive coloration in young cuttlefish (Sepia officinalis L.): the morphology and development of body patterns and their relation to behaviour. Philosophical Transactions of the Royal Society B 1988;320:437-487.",
+      "doi": "10.1098/rstb.1988.0087"
+    }
+  ],
+  "notes": "Names from Table 1 of Lopez Galan et al. (body patterns, postural and locomotor components, reproductive behaviours). The definition of each is in that paper and in Hanlon and Messenger (1988); the definition fields are left empty here.",
+  "animals": [
+    "Cuttlefish"
+  ],
+  "behaviours": [
+    {
+      "name": "Courtship display",
+      "group": "reproductive",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Mate guarding",
+      "group": "reproductive",
+      "kind": "state",
+      "definition": "",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Mating",
+      "group": "reproductive",
+      "kind": "state",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Chromatic pulse",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Dark mottle",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Deimatic",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Dual-lateral display",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Dynamic polarization signals",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Flamboyant",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Intense zebra",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Lateral display",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Light mottle",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Multidirectional passing wave display",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Shovel display",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Strong disruptive",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Stipple",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Uniform blanching",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Uniform darkening",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Uniform light",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Weak disruptive",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Weak zebra",
+      "group": "body pattern",
+      "kind": "state",
+      "definition": "",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Arms dropped",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Bipod",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Buried",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Elongated body",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Extended arms II and III",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Extended arms IV",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Flanged fin",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Flattened body",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Fully extended arms I to IV",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Raised arms I and II",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Raised head",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Sitting",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Splayed arms",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Tripod",
+      "group": "posture",
+      "kind": "state",
+      "definition": "",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Ambling",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Flee",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Forward rush",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Grappling",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Grasping",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Hiding",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Hovering",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Inking",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Swimming",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Turning toward a mate",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Water jetting",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Waving arms",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    }
+  ]
+}

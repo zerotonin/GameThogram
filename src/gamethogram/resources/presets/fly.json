@@ -1,0 +1,140 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Drosophila: courtship and aggression of a male pair",
+  "logo": "fly",
+  "species": "Drosophila melanogaster",
+  "sources": [
+    {
+      "citation": "Bastock M, Manning A. The courtship of Drosophila melanogaster. Behaviour 1955;8:85-111.",
+      "doi": "10.1163/156853955X00184"
+    },
+    {
+      "citation": "Chen S, Lee AY, Bowens NM, Huber R, Kravitz EA. Fighting fruit flies: a model system for the study of aggression. PNAS 2002;99:5664-5668.",
+      "doi": "10.1073/pnas.082102599"
+    },
+    {
+      "citation": "Nilsen SP, Chan Y-B, Huber R, Kravitz EA. Gender-selective patterns of aggressive behavior in Drosophila melanogaster. PNAS 2004;101:12342-12347.",
+      "doi": "10.1073/pnas.0404693101"
+    }
+  ],
+  "notes": "One behaviour set, scored separately for the left and the right male of a pair (the ThermoKourt list). The definitions are condensed from the cited descriptions of courtship (Bastock and Manning) and aggression (Chen et al., Nilsen et al.), not quoted.",
+  "animals": [
+    "MaleLeft",
+    "MaleRight"
+  ],
+  "behaviours": [
+    {
+      "name": "Lunge",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "Rears up on the hind legs and snaps down onto the opponent.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Wing threat",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "Both wings raised and held up for about a second, facing the opponent.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Fencing",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "The two flies push each other with the forelegs while facing.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Boxing",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "Reared up, the flies strike each other with the forelegs.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Holding",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "Holds the opponent with the legs.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Tussling",
+      "group": "aggression",
+      "kind": "state",
+      "definition": "The two flies roll and grapple with each other.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Chasing",
+      "group": "aggression",
+      "kind": "state",
+      "definition": "Runs after the opponent, following its turns.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Orientation",
+      "group": "courtship",
+      "kind": "state",
+      "definition": "Faces the other fly from a short distance and holds that position.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Following",
+      "group": "courtship",
+      "kind": "state",
+      "definition": "Walks after the other fly, head towards it.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Tapping",
+      "group": "courtship",
+      "kind": "event",
+      "definition": "Touches the other fly with the forelegs.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Unilateral wing extension",
+      "group": "courtship",
+      "kind": "state",
+      "definition": "One wing extended to about 90 degrees and vibrated: the courtship song.",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Licking",
+      "group": "courtship",
+      "kind": "event",
+      "definition": "Extends the proboscis to the genitalia of the other fly.",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Attempted copulation",
+      "group": "courtship",
+      "kind": "event",
+      "definition": "Curls the abdomen and tries to mount the other fly.",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Walking bout",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Walks without being directed at the other fly.",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Knock-down",
+      "group": "outcome",
+      "kind": "event",
+      "definition": "Falls over or is thrown onto its back.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Immobility",
+      "group": "outcome",
+      "kind": "state",
+      "definition": "Does not move at all (heat-stress outcome of the ThermoKourt protocol).",
+      "colour": "#56b4e9"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Zebrafish: tank behaviours",
+  "logo": "fish",
+  "species": "Danio rerio",
+  "sources": [
+    {
+      "citation": "Kalueff AV, Gebhardt M, Stewart AM, Cachat JM, Brimmer M, Chawla JS, et al. Towards a comprehensive catalog of zebrafish behavior 1.0 and beyond. Zebrafish 2013;10:70-86.",
+      "doi": "10.1089/zeb.2012.0861"
+    }
+  ],
+  "notes": "A short selection of the catalogue of the Zebrafish Neuroscience Research Consortium. The definitions are condensed from general usage, not quoted from the catalogue, which could not be read in full when this preset was written; check them against the paper.",
+  "animals": [
+    "Fish"
+  ],
+  "behaviours": [
+    {
+      "name": "Swimming",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Moves through the water at ordinary speed.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Freezing",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Stops moving completely except for gills and eyes.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Erratic movement",
+      "group": "locomotion",
+      "kind": "event",
+      "definition": "Sharp changes of direction and speed; darting.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Thigmotaxis",
+      "group": "position",
+      "kind": "state",
+      "definition": "Swims close to the walls of the tank.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Bottom dwelling",
+      "group": "position",
+      "kind": "state",
+      "definition": "Stays in the lower part of the tank.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Surfacing",
+      "group": "position",
+      "kind": "event",
+      "definition": "Rises to the surface and touches it.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Circling",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Swims repeatedly in tight circles.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Shoaling",
+      "group": "social",
+      "kind": "state",
+      "definition": "Swims in a group close to other fish.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Chasing",
+      "group": "social",
+      "kind": "state",
+      "definition": "Follows another fish at speed.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Biting",
+      "group": "social",
+      "kind": "event",
+      "definition": "Bites another fish.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Lateral display",
+      "group": "social",
+      "kind": "event",
+      "definition": "Fins erect, body presented sideways to another fish.",
+      "colour": "#f7f097"
+    }
+  ]
+}

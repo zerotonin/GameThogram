@@ -1,0 +1,208 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Pigs: group pen",
+  "logo": "pig",
+  "species": "Sus scrofa domesticus",
+  "sources": [
+    {
+      "citation": "Camerlink I, Ursinus WW, Bijma P, Kemp B, Bolhuis JE. Indirect genetic effects for growth rate in domestic pigs alter aggressive and manipulative biting behaviour. Behavior Genetics 2015;45:117-126, Table 3.",
+      "doi": "10.1007/s10519-014-9671-9"
+    }
+  ],
+  "notes": "The ethogram of the cited paper (weaner and finisher pigs in groups), definitions shortened.",
+  "animals": [
+    "Pig"
+  ],
+  "behaviours": [
+    {
+      "name": "Sleeping",
+      "group": "general",
+      "kind": "state",
+      "definition": "Lying without any other described behaviour, eyes closed.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Lying inactive",
+      "group": "general",
+      "kind": "state",
+      "definition": "Lying without any other described behaviour, eyes open.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Standing",
+      "group": "general",
+      "kind": "state",
+      "definition": "Standing without any other described behaviour.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Locomotion",
+      "group": "general",
+      "kind": "state",
+      "definition": "Walking or running without any other described behaviour.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Sitting",
+      "group": "general",
+      "kind": "state",
+      "definition": "Sitting or kneeling without any other described behaviour.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Comfort behaviour",
+      "group": "general",
+      "kind": "state",
+      "definition": "Rubbing the body against objects or a pen mate, scratching with a hind leg, stretching.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Eating",
+      "group": "general",
+      "kind": "state",
+      "definition": "Eating at the feeder.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Drinking",
+      "group": "general",
+      "kind": "state",
+      "definition": "Drinking from the drinking nipple.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Urinating or defecating",
+      "group": "general",
+      "kind": "event",
+      "definition": "Urinating or defecating.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Exploring floor",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Sniffing, touching or scraping the floor.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Nosing object",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Nosing above floor level.",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Rooting",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Rooting the pen floor, wood shavings or straw.",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Rooting object",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Rooting above floor level or at an object.",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Chewing",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Chewing without feed, or chewing straw.",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Chewing toy",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Chewing the toy (chain with ball or jute sack).",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Nosing head or body",
+      "group": "social",
+      "kind": "state",
+      "definition": "Touching or sniffing any part of a pen mate except the nose.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Nose contact",
+      "group": "social",
+      "kind": "event",
+      "definition": "Mutual nose contact.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Playing",
+      "group": "social",
+      "kind": "state",
+      "definition": "Gambolling, pivoting, running around the pen, alone or in a group.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Belly nosing",
+      "group": "social",
+      "kind": "state",
+      "definition": "Rubbing the belly of a pen mate with up and down snout movements.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Mounting",
+      "group": "social",
+      "kind": "event",
+      "definition": "Standing on the hind legs with the front legs on another pig's body.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Fighting",
+      "group": "aggression",
+      "kind": "state",
+      "definition": "Ramming or pushing a pen mate, with or without biting; mutual or one-sided.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Head knocking",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "A head knock given away from the feeder.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Biting",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "A bite given away from the feeder.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Fighting at feeder",
+      "group": "aggression",
+      "kind": "event",
+      "definition": "A push, head knock or bite given at the feeder.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Tail biting",
+      "group": "oral manipulation",
+      "kind": "state",
+      "definition": "Nibbling, sucking or chewing the tail of a pen mate.",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Ear biting",
+      "group": "oral manipulation",
+      "kind": "state",
+      "definition": "Nibbling, sucking or chewing the ear of a pen mate.",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Manipulating other",
+      "group": "oral manipulation",
+      "kind": "state",
+      "definition": "Nibbling, sucking or chewing another part of a pen mate's body.",
+      "colour": "#e8a673"
+    }
+  ]
+}

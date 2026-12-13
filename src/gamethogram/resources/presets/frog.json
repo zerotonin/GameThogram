@@ -1,0 +1,68 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Clawed frogs: aquarium",
+  "logo": "frog",
+  "species": "Xenopus longipes",
+  "sources": [
+    {
+      "citation": "Dias JE, Ellis C, Smith TE, Hosie CA, Tapley B, Michaels CJ. Baseline behavioral data and behavioral correlates of disturbance for the Lake Oku clawed frog (Xenopus longipes). Journal of Zoological and Botanical Gardens 2022;3:184-197, Table 1.",
+      "doi": "10.3390/jzbg3020016"
+    }
+  ],
+  "notes": "The ethogram of the cited paper for fully aquatic clawed frogs; it fits other Xenopus species.",
+  "animals": [
+    "Frog"
+  ],
+  "behaviours": [
+    {
+      "name": "Swimming",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Moves from one place to another through the water with front limbs, hind limbs or both.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Resting",
+      "group": "rest",
+      "kind": "state",
+      "definition": "Stationary; no limb is used to travel. In the water or on a substrate.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Foraging",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "Searches for food through a substrate with the forelimbs.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Feeding",
+      "group": "feeding",
+      "kind": "event",
+      "definition": "Consumes a food item, wafting it towards the mouth with the forelimbs, often tilting forwards.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Breathing",
+      "group": "respiration",
+      "kind": "event",
+      "definition": "Breathes at the surface with the nares breaching the surface.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Sloughing",
+      "group": "comfort",
+      "kind": "state",
+      "definition": "Forces out the limbs to remove shed skin; swimming becomes rapid and uncontrolled; the slough is often eaten.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Amplexus",
+      "group": "reproduction",
+      "kind": "state",
+      "definition": "A male grips a female around her inguinal region.",
+      "colour": "#cc79a7"
+    }
+  ]
+}

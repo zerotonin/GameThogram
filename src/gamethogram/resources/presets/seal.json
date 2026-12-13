@@ -1,0 +1,150 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Harbour seals: haul-out and mother-pup pairs",
+  "logo": "seal",
+  "species": "Phoca vitulina",
+  "sources": [
+    {
+      "citation": "Wilson SC, Jones KA. Behaviour of harbour seal (Phoca vitulina vitulina) mother-pup pairs in Irish Sea intertidal habitats. Biology and Environment: Proceedings of the Royal Irish Academy 2018;118B:13-27, Table 2.",
+      "doi": "10.3318/BIOE.2018.02"
+    },
+    {
+      "citation": "Gaspari S. Haul-out behaviour, site fidelity and vigilance of common seals (Phoca vitulina) and grey seals (Halichoerus grypus) in the Tees Estuary. MSc thesis, Durham University, 1994, chapter 3.",
+      "doi": ""
+    }
+  ],
+  "notes": "Mother-pup behaviours from Wilson and Jones, haul-out categories from the thesis of Gaspari. The group names say which animal a behaviour belongs to.",
+  "animals": [
+    "Mother",
+    "Pup"
+  ],
+  "behaviours": [
+    {
+      "name": "Rest",
+      "group": "mother and pup",
+      "kind": "state",
+      "definition": "Lying on shore or at the surface, no voluntary forward movement; asleep or alert.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Comfort movements",
+      "group": "pup",
+      "kind": "event",
+      "definition": "Face wiping, scratching, body rubbing, flipper stretching or curling, yawning.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Suckling",
+      "group": "pup",
+      "kind": "state",
+      "definition": "Nuzzles, nudges or suckles at the mother's nipple area.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Directed movement",
+      "group": "pup",
+      "kind": "state",
+      "definition": "Moves forward.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Follows mother",
+      "group": "pup",
+      "kind": "state",
+      "definition": "Follows the mother when she moves forward.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Play",
+      "group": "pup",
+      "kind": "state",
+      "definition": "Exaggerated body or locomotor movement.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Nosing exchange",
+      "group": "mother and pup",
+      "kind": "event",
+      "definition": "Nose-to-nose contact; the pup noses the mother's body, or the mother noses the pup.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Body contact",
+      "group": "mother and pup",
+      "kind": "state",
+      "definition": "Any part of the body in contact with the other, beyond nosing.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Scan",
+      "group": "mother",
+      "kind": "event",
+      "definition": "Raises the head and looks around.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Checks pup",
+      "group": "mother",
+      "kind": "event",
+      "definition": "Looks directly at the pup.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Alert",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "Lying with eyes open, head raised, often looking around.",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Float alert",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "In the water, not actively moving, head up.",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Bottling",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "In the water, not actively moving, near the surface.",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Swim",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "In the water, actively moving.",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Walk",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "Moving across a solid surface.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Porpoise",
+      "group": "haul-out",
+      "kind": "event",
+      "definition": "Jumps out of the water during fast swimming.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Aggression",
+      "group": "haul-out",
+      "kind": "event",
+      "definition": "Waves the flippers at another seal, sometimes with contact.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Grooming",
+      "group": "haul-out",
+      "kind": "state",
+      "definition": "Scratching, rubbing.",
+      "colour": "#f0e442"
+    }
+  ]
+}

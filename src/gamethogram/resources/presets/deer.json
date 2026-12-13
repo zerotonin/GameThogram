@@ -1,0 +1,75 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Red deer: accelerometer prototypes",
+  "logo": "deer",
+  "species": "Cervus elaphus",
+  "sources": [
+    {
+      "citation": "Matthews ARH, Matthews LR, Geurten BRH. Behavioural phenotyping in red deer: machine learning classification of accelerometer data from micro-movements to grazing. Computers and Electronics in Agriculture (in revision, 2026).",
+      "doi": ""
+    }
+  ],
+  "notes": "The eight prototypes PM0 to PM7 of the manuscript with its figure colours; the three ear-flick prototypes share one colour as in the paper. The definitions are paraphrased from the prototype descriptions used for the video ground-truthing; check them against the published paper before use.",
+  "animals": [
+    "Deer"
+  ],
+  "behaviours": [
+    {
+      "name": "Quiescent",
+      "group": "inactive",
+      "kind": "state",
+      "definition": "Lying still; head and ears do not move.",
+      "colour": "#66ddcc"
+    },
+    {
+      "name": "Resting",
+      "group": "inactive",
+      "kind": "state",
+      "definition": "Lying; slow head movements, ears still.",
+      "colour": "#1d8475"
+    },
+    {
+      "name": "Ear flick (out)",
+      "group": "ear flick",
+      "kind": "event",
+      "definition": "A single outward flick of an ear while the body is otherwise still.",
+      "colour": "#e0ce61"
+    },
+    {
+      "name": "Resting, active",
+      "group": "inactive",
+      "kind": "state",
+      "definition": "Lying or standing still with head movements, panting or ruminating.",
+      "colour": "#96d3ed"
+    },
+    {
+      "name": "Ear flick (back)",
+      "group": "ear flick",
+      "kind": "event",
+      "definition": "A single backward flick of an ear while the body is otherwise still.",
+      "colour": "#e0ce61"
+    },
+    {
+      "name": "Ear flick (composite)",
+      "group": "ear flick",
+      "kind": "event",
+      "definition": "Repeated ear flicks or head shakes against flies.",
+      "colour": "#e0ce61"
+    },
+    {
+      "name": "Stepping, grazing",
+      "group": "grazing",
+      "kind": "state",
+      "definition": "Grazing with steps between bites.",
+      "colour": "#86771a"
+    },
+    {
+      "name": "Stationary, grazing",
+      "group": "grazing",
+      "kind": "state",
+      "definition": "Grazing with the head down and no steps.",
+      "colour": "#8497b0"
+    }
+  ]
+}

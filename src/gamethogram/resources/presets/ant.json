@@ -1,0 +1,243 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Ants: worker repertoire in the nest",
+  "logo": "ant",
+  "species": "Cephalotes (Zacryptocerus) varians",
+  "sources": [
+    {
+      "citation": "Wilson EO. A social ethogram of the neotropical arboreal ant Zacryptocerus varians (Fr. Smith). Animal Behaviour 1976;24:354-363.",
+      "doi": "10.1016/S0003-3472(76)80043-7"
+    }
+  ],
+  "notes": "The 38 acts of Wilson's minor-worker repertoire with the partner-specific variants merged (allogrooming, regurgitation and abdominal trophallaxis are one act each, whoever the partner is). The act names are Wilson's and serve as the definition; two acts carry his wording.",
+  "animals": [
+    "Worker"
+  ],
+  "behaviours": [
+    {
+      "name": "Self-grooming",
+      "group": "self",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Antennal tipping",
+      "group": "self",
+      "kind": "event",
+      "definition": "Tips of the antennae brought together as the body is held rigid.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Allogrooming",
+      "group": "social",
+      "kind": "state",
+      "definition": "Grooms a nestmate: worker or queen.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Carry or manipulate egg",
+      "group": "brood care",
+      "kind": "event",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Lick egg",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Carry or manipulate larva",
+      "group": "brood care",
+      "kind": "event",
+      "definition": "",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Lick larva",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Assist larval ecdysis",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Assist ecdysis to pupa",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Carry or manipulate pupa",
+      "group": "brood care",
+      "kind": "event",
+      "definition": "",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Lick pupa",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Assist eclosion to adult",
+      "group": "brood care",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Lay egg",
+      "group": "brood care",
+      "kind": "event",
+      "definition": "",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Regurgitate with larva",
+      "group": "food exchange",
+      "kind": "state",
+      "definition": "",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Regurgitate with adult",
+      "group": "food exchange",
+      "kind": "state",
+      "definition": "Oral trophallaxis with a worker or the queen.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Abdominal trophallaxis",
+      "group": "food exchange",
+      "kind": "state",
+      "definition": "Receives or solicits from the anal region of a nestmate.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Lick wall of nest",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Forage outside nest",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Feed on honey outside nest",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Feed on solid food inside nest",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Feed on insect outside nest",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Carry dead insect",
+      "group": "transport",
+      "kind": "state",
+      "definition": "",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Carry dead nestmate",
+      "group": "transport",
+      "kind": "state",
+      "definition": "",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Carry live adult nestmate",
+      "group": "transport",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Extrude sting or anal tube",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Lay odour trail to food",
+      "group": "other",
+      "kind": "state",
+      "definition": "",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Jittering",
+      "group": "other",
+      "kind": "event",
+      "definition": "Vibrates the entire body up and down.",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Extrude infrabuccal pellet",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Feed infrabuccal pellet to larva",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Lay trophic egg",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Feed trophic egg to larva",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Feed trophic egg to worker",
+      "group": "other",
+      "kind": "event",
+      "definition": "",
+      "colour": "#f0e442"
+    }
+  ]
+}

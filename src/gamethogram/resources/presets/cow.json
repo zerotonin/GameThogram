@@ -1,0 +1,138 @@
+{
+  "format": "gamethogram-preset",
+  "version": 1,
+  "name": "Dairy cows: barn and outdoor",
+  "logo": "cow",
+  "species": "Bos taurus",
+  "sources": [
+    {
+      "citation": "Bailoni L, Arango S, Guzzo N, Curro S, Amalfitano N, Bianco E, Simonetti E, Rainis S, Sartori C. Effect of a daily outdoor access on milk quality and behavior of Italian Simmental dairy cows. Frontiers in Veterinary Science 2025;12:1659593, ethogram table.",
+      "doi": "10.3389/fvets.2025.1659593"
+    }
+  ],
+  "notes": "The ethogram of the cited paper, used inside the barn and on the outdoor area; grazing applies outdoors only.",
+  "animals": [
+    "Cow"
+  ],
+  "behaviours": [
+    {
+      "name": "Walking",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Slow displacement from one location to another.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Running",
+      "group": "locomotion",
+      "kind": "state",
+      "definition": "Rapid movement with constant changes of direction.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Standing resting",
+      "group": "rest",
+      "kind": "state",
+      "definition": "Standing on four feet, inactive, relaxed posture, head not moving.",
+      "colour": "#009e73"
+    },
+    {
+      "name": "Recumbency",
+      "group": "rest",
+      "kind": "state",
+      "definition": "Resting or sleeping with the legs curled under the body.",
+      "colour": "#f0e442"
+    },
+    {
+      "name": "Ruminating",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "Chewing motions while standing, moving or lying.",
+      "colour": "#0072b2"
+    },
+    {
+      "name": "Grazing",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "Head towards the ground, biting pasture.",
+      "colour": "#d55e00"
+    },
+    {
+      "name": "Drinking",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "Drinking from the water tank or dispenser.",
+      "colour": "#cc79a7"
+    },
+    {
+      "name": "Eating",
+      "group": "feeding",
+      "kind": "state",
+      "definition": "Ingesting feed from the feeder.",
+      "colour": "#f1ca73"
+    },
+    {
+      "name": "Defecating",
+      "group": "elimination",
+      "kind": "event",
+      "definition": "Elimination of faeces, standing or moving.",
+      "colour": "#a2d6f3"
+    },
+    {
+      "name": "Urinating",
+      "group": "elimination",
+      "kind": "event",
+      "definition": "Elimination of urine, standing or moving.",
+      "colour": "#73cab2"
+    },
+    {
+      "name": "Exploring",
+      "group": "exploration",
+      "kind": "state",
+      "definition": "Sniffing parts of the stall, floor or surroundings.",
+      "colour": "#f7f097"
+    },
+    {
+      "name": "Self-grooming",
+      "group": "comfort",
+      "kind": "state",
+      "definition": "Licking any part of itself.",
+      "colour": "#73b1d5"
+    },
+    {
+      "name": "Allogrooming",
+      "group": "social",
+      "kind": "state",
+      "definition": "Grooming and licking another cow with gentle gestures.",
+      "colour": "#e8a673"
+    },
+    {
+      "name": "Positive interaction",
+      "group": "social",
+      "kind": "state",
+      "definition": "Staying beside another cow with affiliative postures: sniffing, touching gently.",
+      "colour": "#e3b5cf"
+    },
+    {
+      "name": "Negative interaction",
+      "group": "social",
+      "kind": "event",
+      "definition": "Aggressive actions towards others such as pushing and biting.",
+      "colour": "#e69f00"
+    },
+    {
+      "name": "Mounting",
+      "group": "social",
+      "kind": "event",
+      "definition": "Jumping with both forelegs onto the rump of another cow.",
+      "colour": "#56b4e9"
+    },
+    {
+      "name": "Not visible",
+      "group": "other",
+      "kind": "state",
+      "definition": "Not visible from the camera or hidden behind other cows.",
+      "colour": "#009e73"
+    }
+  ]
+}
