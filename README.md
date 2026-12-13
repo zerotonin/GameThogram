@@ -1,6 +1,5 @@
 # GameThogram
 [![Tests](https://github.com/zerotonin/GameThogram/actions/workflows/tests.yml/badge.svg)](https://github.com/zerotonin/GameThogram/actions/workflows/tests.yml)
-[![Lint](https://github.com/zerotonin/GameThogram/actions/workflows/lint.yml/badge.svg)](https://github.com/zerotonin/GameThogram/actions/workflows/lint.yml)
 [![Documentation](https://github.com/zerotonin/GameThogram/actions/workflows/docs.yml/badge.svg)](https://zerotonin.github.io/GameThogram)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%203.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -137,7 +136,8 @@ MP4 (H.264) is the recommended format. Convert MKV, WebM, WMV, MPG, FLV and M4V 
 
 ```
 GameThogram/
-├── pyvisor/                    # Main package (internal name kept for compatibility)
+├── src/gamethogram/            # The new program, work in progress
+├── pyvisor/                    # The current program (internal name kept for compatibility)
 │   ├── GUI/                    # PyQt5 interface
 │   │   ├── model/              # Data model (Animal, Behaviour, KeyBindings, …)
 │   │   ├── tab_behaviours/     # Behaviour definition tab
@@ -147,7 +147,7 @@ GameThogram/
 │   │   ├── tab_results.py      # Analysis plots (matplotlib embedded in Qt)
 │   │   ├── main_gui.py         # Main window
 │   │   └── run_gui.py          # Entry point
-│   ├── analysis/               # Offline and online analysis modules
+│   ├── analysis/               # Analysis of scored sessions, reliability
 │   ├── resources/              # Bundled icons and logo
 │   ├── manual_ethology_scorer_2.py  # Scorer engine (pygame)
 │   ├── MediaHandler.py         # Video playback via pims
@@ -156,7 +156,8 @@ GameThogram/
 │   ├── dataIO.py               # Save/load/export
 │   └── user_input_control.py   # Input dispatch
 ├── docs/                       # Sphinx documentation source
-├── tests/                      # Unit and integration tests
+├── scripts/                    # The gate (redteam.sh) and its tools, test videos
+├── tests/                      # Tests; those of the current program are in tests/legacy
 ├── pyproject.toml              # Packaging, dependencies, ruff + pytest config
 ├── CITATION.cff                # How to cite (Zenodo DOI)
 └── environment.yml             # Conda environment specification
@@ -165,10 +166,9 @@ GameThogram/
 ## Contributing
 
 1. Fork and create a feature branch
-2. Install dev dependencies: `pip install -e ".[dev]"`
-3. Lint: `ruff check .`
-4. Run tests: `pytest`
-5. Open a pull request
+2. Current program: `pip install -e ".[dev]"`, then `bash scripts/redteam.sh --legacy`
+3. New code, in a second environment with Python 3.12: `pip install --group gate`, then `bash scripts/redteam.sh`
+4. Open a pull request
 
 ## Troubleshooting
 
