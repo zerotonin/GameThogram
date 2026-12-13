@@ -492,14 +492,6 @@ API Reference
 .. automodule:: pyvisor.analysis.ethogram_analysis
    :members:
 
-.. automodule:: pyvisor.analysis.analysis_online
-   :members:
-   :undoc-members:
-
-.. automodule:: pyvisor.analysis.analysis_offline
-   :members:
-   :undoc-members:
-
 GUI Components
 --------------
 

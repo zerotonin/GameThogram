@@ -1,5 +1,1 @@
-"""Analysis modules for ethogram data.
-
-Provides online (live) and offline analysis utilities including
-behaviour percentages, bout durations, and transition matrices.
-"""
+"""Analysis of scored sessions: percentages, bout durations, transitions, reliability."""
