@@ -42,7 +42,7 @@ BUTTONS = {
         "PlayStation, - on Switch, three dots on Stadia"
     ),
 }
-MARK_BUTTON = "a"
+ROUND_BUTTONS = ("a", "b", "x", "y")
 N_BACKGROUND_PRESSES = 3
 LOWEST_SPEED = 0.95  # of the rate of the clip
 
@@ -65,6 +65,9 @@ class Step:
 
     def leave(self) -> None:
         """The window is no longer in front."""
+
+    def come_back(self) -> None:
+        """The window is in front again."""
 
     def finish(self, is_passed: bool, result: str) -> None:
         self.is_passed, self.result = is_passed, result
@@ -175,7 +178,7 @@ class BackgroundStep(Step):
         self._was_away = False
 
     def prompt(self, is_active: bool) -> str:
-        presses = f"{N_BACKGROUND_PRESSES} times {BUTTONS[MARK_BUTTON]}"
+        presses = f"any round button {N_BACKGROUND_PRESSES} times"
         if not is_active:
             return (
                 f"This window is now behind. Press {presses}. "
@@ -188,12 +191,16 @@ class BackgroundStep(Step):
                 f"other window and press there {presses}. Then click on this window again."
             )
         return (
-            f"{self._n_ignored} presses arrived from there. Now press {BUTTONS[MARK_BUTTON]} "
-            "once. If you did not press anything there, click “Repeat this step”."
+            "Nothing arrived from there. Did you press? Then press any round button once more, "
+            "now in this window. If you did not press, click “Repeat this step”."
         )
 
     def leave(self) -> None:
         self._was_away = True
+
+    def come_back(self) -> None:
+        if self._n_ignored:
+            self.finish(True, f"{self._n_ignored} presses arrived from behind; they were ignored")
 
     def handle(self, event: PadEvent, is_active: bool) -> None:
         if event.kind != "pressed":
@@ -201,8 +208,7 @@ class BackgroundStep(Step):
         if not is_active:
             self._n_ignored += 1
         elif self._was_away:
-            arrived = self._n_ignored or "NO"
-            self.finish(True, f"{arrived} presses arrived from behind; they were ignored")
+            self.finish(True, "NO presses arrived from behind")
 
 
 class CueStep(Step):
@@ -215,19 +221,23 @@ class CueStep(Step):
 
     def prompt(self, is_active: bool) -> str:
         if self._player.is_playing:
-            return "HOLD the bottom round button while the orange square shows."
+            return "HOLD a round button while the orange square shows."
         return (
-            "A clip of 36 seconds. HOLD the bottom round button for as long as an orange square "
-            "shows, let go when it disappears. Press the same button now to start."
+            "A clip of 36 seconds. HOLD any of the four round buttons for as long as an orange "
+            "square shows, let go when it disappears. Press one of them now to start."
         )
 
     def handle(self, event: PadEvent, is_active: bool) -> None:
         if event.kind == "lost":
             self._start_again()
-        if event.control != MARK_BUTTON or not is_active:
+        if event.control not in ROUND_BUTTONS or not is_active:
             return
+        if event.kind == "pressed":
+            self._held.add(event.control)
+        else:
+            self._held.discard(event.control)
         if self._player.is_playing:
-            self._player.is_marking = event.kind == "pressed"
+            self._player.is_marking = bool(self._held)
         elif event.kind == "pressed":
             self._is_ready = True
         elif self._is_ready:
@@ -238,6 +248,7 @@ class CueStep(Step):
 
     def _start_again(self) -> None:
         self._is_ready = False  # the button of the step before may still be down
+        self._held: set[str] = set()
         self._player.rewind()
 
     def check_end(self) -> None:

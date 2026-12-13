@@ -83,7 +83,8 @@ class TestWindow(QWidget):
         self.player, self.pads, self._is_in_front = player, PadReader(), is_in_front
         self.log: list[str] = []
         self._started = self._last_tick = time.perf_counter()
-        self._longest_pause = 0.0
+        self._longest_pause = self._longest_playing = 0.0
+        self._passed: dict[int, Step] = {}  # the last pass of every step
         self._chosen: int | None = None  # the pad that answered
         self._shown: np.ndarray | None = None
         self._is_saved = True
@@ -153,6 +154,8 @@ class TestWindow(QWidget):
     def _tick(self) -> None:
         now = time.perf_counter()
         self._longest_pause = max(self._longest_pause, now - self._last_tick)
+        if self.player.is_playing:
+            self._longest_playing = max(self._longest_playing, now - self._last_tick)
         self._last_tick = now
         events = self.pads.poll()
         for event in events:
@@ -183,9 +186,12 @@ class TestWindow(QWidget):
 
     def change_state(self, _state: Qt.ApplicationState | None = None) -> None:
         self.note(f"window in front: {self._is_in_front()}")
-        if self.step is not None and not self._is_in_front():
-            self.step.leave()
-        self._refresh()
+        if self.step is not None and not self.step.result:
+            if self._is_in_front():
+                self.step.come_back()
+            else:
+                self.step.leave()
+        self._go_on_if_passed()
 
     def note(self, text: str) -> None:
         self.log.append(f"{time.perf_counter() - self._started:8.3f}  {text}")
@@ -201,6 +207,8 @@ class TestWindow(QWidget):
 
     def _leave_step(self) -> None:
         self.note(f"step {self.current + 1}: {SIGNS[self.step.is_passed]}, {self.step.result}")
+        if self.step.is_passed:
+            self._passed[self.current] = self.step
         self.current += 1
         if self.step is not None and not self.step.result:
             self.steps[self.current] = self._makers[self.current]()
@@ -214,7 +222,9 @@ class TestWindow(QWidget):
 
     def _next(self) -> None:
         if self.step is not None:
-            if not self.step.result:
+            if not self.step.result and self.current in self._passed:
+                self.steps[self.current] = self._passed[self.current]  # looking back costs nothing
+            elif not self.step.result:
                 self.step.finish(False, "left out")
             self._leave_step()
         self._refresh()
@@ -295,7 +305,8 @@ class TestWindow(QWidget):
             f"screen: {screen.size().width()} x {screen.size().height()}, "
             f"scale {screen.devicePixelRatio()}, {screen.refreshRate():.0f} Hz",
             f"built program: {hasattr(sys, 'frozen')}",
-            f"longest pause between two looks at the pad: {1000 * self._longest_pause:.0f} ms",
+            f"longest pause between two looks at the pad: {1000 * self._longest_pause:.0f} ms, "
+            f"while the clip plays: {1000 * self._longest_playing:.0f} ms",
             *(f"device: {device}" for device in self.pads.devices),
         ]
         parts = ["GameThogram hardware test", *facts, "", *self._describe_steps(), "", *self.log]

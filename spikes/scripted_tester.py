@@ -23,13 +23,14 @@ from pathlib import Path
 from player import Player
 from PySide6.QtCore import QEventLoop, QTimer
 from PySide6.QtWidgets import QApplication
-from steps import BUTTONS, MARK_BUTTON
+from steps import BUTTONS
 from test_window import TestWindow
 from video_source import VideoSource
 from virtual_pad import RELEASED, TRIGGER_LEFT, TRIGGER_RIGHT, VirtualPad
 
 from cue_clip import CUES, ORANGE, RATE, check_cues, is_cue
 
+MARK_BUTTON = "a"
 NAME = "Virtual Controller"  # given by SDL
 REACTION = 8  # pictures
 PRESSED = 32_767
@@ -123,7 +124,6 @@ class ScriptedTester:
         self._move_window(is_in_front=False)
         self._press(pad, MARK_BUTTON)
         self._move_window(is_in_front=True)
-        self._press(pad, MARK_BUTTON)
         self._leave_the_clip(pad)
         self._score_the_clip(pad)
         pad.disconnect()
